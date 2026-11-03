@@ -44,7 +44,8 @@ communication/        the PREVIOUS Feathermode site, moved here unchanged (see i
 css/tokens.css        design values (colours, type scale, space, bar height)
 css/style.css         all styles, in sections: base, header, nav/drawer, scenes, pages, footer
 js/main.js            scene switching, the phone drawer, keep-at-top, footer year
-assets/               logo lockup, icon, favicon, social preview image
+assets/               logo lockup, icon, transparent theme-aware favicon.svg, social preview image
+favicon.ico           transparent favicon fallback (16/32/48)
 fonts/                Urbanist, self-hosted (variable files)
 design.md             structure, the family table, look, content notes, to-do list
 HISTORY.md            what changed and when

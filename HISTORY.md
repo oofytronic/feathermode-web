@@ -2,6 +2,10 @@
 
 Commit hashes are on `trunk`. The Oct 2026 work was one extended session across four sites.
 
+## Transparent favicon (3 Nov 2026)
+
+- The favicon no longer sits on a dark rounded square: `assets/favicon.svg` is the bare mark, transparent, and switches between cyan (dark theme) and blue (light theme). A transparent `favicon.ico` was added and linked from every page.
+
 ## Product renames (31 Oct 2026)
 
 - **Common Tongue became Aerodash** and is now described as an *everything app* (communication first), not just a
