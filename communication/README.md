@@ -8,6 +8,11 @@ What it contains: a single-page pitch for a user-owned writing and self-publishi
 palette (Crimson Pro and DM Sans), with its own `css/style.css` and `js/main.js` that use only relative paths. It
 works at `/communication/`. It still says "Feathermode" and still describes the publishing pitch.
 
+## Now also in its own repository
+
+A copy of this site, with its text rewritten for **Aerodash**, now lives in `oofytronic/aerodash` (6 Nov 2026). This folder is still
+unchanged and still publicly reachable at `/communication/`; remove it (and update `design.md`) when you are ready.
+
 ## Rules
 
 - **Do not edit, restyle or delete it** as part of other work. It is publicly reachable at `/communication/` and is
