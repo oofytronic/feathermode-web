@@ -1,5 +1,9 @@
 # History
 
+## Identities noted (20 Nov 2026)
+
+- `AGENTS.md` gained an **Identities** section (which persona is which, and the no-cross-linking rules).
+
 Commit hashes are on `trunk`. The Oct 2026 work was one extended session across four sites.
 
 ## Transparent favicon (3 Nov 2026)
