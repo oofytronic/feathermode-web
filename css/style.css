@@ -175,7 +175,6 @@ html[data-scene="aerodash"] { --g1: var(--cyan-400); --g2: var(--blue-500); --gx
 html[data-scene="gondola"] { --g1: var(--blue-500); --g2: var(--cyan-400); --gx: 80%; }
 html[data-scene="nimbus-nectar"] { --g1: var(--violet-500); --g2: #d6479b; --gx: 35%; }
 html[data-scene="updates"] { --g1: var(--cyan-400); --g2: var(--violet-500); --gx: 65%; }
-html[data-scene="oofytronic"] { --g1: #c9a35a; --g2: var(--violet-500); --gx: 50%; }
 html[data-scenes] { background: var(--bg); overflow: hidden; overscroll-behavior: none; }
 html[data-scenes] body {
   background:

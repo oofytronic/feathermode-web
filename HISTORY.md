@@ -1,5 +1,10 @@
 # History
 
+## Oofytronic out, Nimbus Nectar in (24 Nov 2026)
+
+- The Oofytronic nav item and scene were removed from the home, Updates and Principles pages (and its glow colour from the CSS). The **Nimbus Nectar** nav item and the scene's button now open `https://nimbusnectar.com` (it was a "Not live yet" scene). Its scene text became the tech-blog description that Oofytronic had.
+- Docs now name the Nimbus Nectar design system (repo `nimbusnectar`).
+
 ## Identities noted (20 Nov 2026)
 
 - `AGENTS.md` gained an **Identities** section (which persona is which, and the no-cross-linking rules).

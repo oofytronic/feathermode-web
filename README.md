@@ -6,7 +6,7 @@ owns Basecamp and HEY: each product has its own domain and look; this site is th
 
 - Static HTML, CSS and vanilla JavaScript. **No build step, no dependencies.**
 - Live at `https://feathermode.com` (the canonical URL in the pages).
-- Built on the **Oofytronic design system** (see the `oofytronic-site` repo), with its own palette and rounded corners.
+- Built on the **Nimbus Nectar design system** (see the `nimbusnectar` repo), with its own palette and rounded corners.
 
 ## What the site does
 
@@ -14,7 +14,7 @@ The home page is **one screen that never scrolls.** The logo is top left and the
 (a slide-up drawer on phones):
 
 - **Platforms:** Aerodash (the everything app), Gondola (distribution, a mini-app inside Aerodash)
-- **Writing:** Nimbus Nectar, Feathermode Updates, Oofytronic
+- **Writing:** Nimbus Nectar (links to `https://nimbusnectar.com`), Feathermode Updates
 
 Each nav item has a **scene**. Hover (or keyboard-focus) a link and its scene appears; move away and the welcome
 scene returns. Click and you go to that item's site or page. Items with no site yet show a "to be announced" scene.
@@ -55,7 +55,7 @@ AGENTS.md             notes for AI agents / new contributors
 ## How the home page works
 
 - Scenes are `<section class="scene">` elements inside `<main class="scenes">`. The scene ids are `home`,
-  `aerodash`, `gondola`, `nimbus-nectar`, `updates`, `oofytronic`. Every nav link carries
+  `aerodash`, `gondola`, `nimbus-nectar`, `updates`. Every nav link carries
   `data-scene="<id>"`; the logo is `data-scene="home"`.
 - `html[data-scenes]` (set by an inline script in `<head>`) switches the stacked, scrolling baseline into the
   one-screen layout; `html[data-scene]` names the scene being shown; inactive scenes are `inert` and
@@ -94,7 +94,7 @@ when asked for.
 - Header and footer markup are copied into the three pages; edit all of them.
 - The family dropdown is **not** on this site (the nav is the family); it lives on the child sites.
 - `communication/` is publicly reachable and still carries the old publishing pitch. It is untouched on purpose.
-- No analytics. The Oofytronic link uses its Vercel address until it has a real domain.
+- No analytics. The Nimbus Nectar nav item and scene button link to `https://nimbusnectar.com`.
 - Names (Aerodash, Gondola, Nimbus Nectar) are working names; trademarks and domains are unchecked.
 - Tested only in headless Chromium (hover, tap emulation, sizes 320 to 1920 wide); not on real devices.
 

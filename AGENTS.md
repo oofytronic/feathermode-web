@@ -1,7 +1,7 @@
 # Notes for agents and new contributors
 
-Read `README.md`, then `design.md`. The architecture comes from the Oofytronic design system
-(`oofytronic-site`: `design.md` and its `/design-system/` page).
+Read `README.md`, then `design.md`. The architecture comes from the Nimbus Nectar design system
+(`nimbusnectar`: `design.md` and its `/design-system/` page).
 
 ## Rules
 
@@ -35,7 +35,8 @@ Read `README.md`, then `design.md`. The architecture comes from the Oofytronic d
 
 The author works under separate identities. Keep them straight:
 
-- **Oofytronic**: the tech persona (`oofytronic-site`).
+- **Nimbus Nectar**: the tech persona (`nimbusnectar`, `nimbusnectar.com`). It replaced Oofytronic.
+- **Oofytronic**: now only a logo on a black landing page (`oofytronic-site`). No longer part of the Feathermode family.
 - **Feathermode**: the tech business (`feathermode-web`). It has customers, so it is the identity to protect most.
 - **R. H. Sattaur**: the author persona (`rhsattaur`, the Somium Solest site, the stories). Fiction lives on the sites; the
   author's non-fiction lives elsewhere.
@@ -46,7 +47,7 @@ Rules:
 
 1. **Only `rhsattaur` links to Remain Human** (nav, home section and footer). No other site links to it, mentions it or
    borrows its themes. Ask first before adding any other link.
-2. **Oofytronic and Feathermode do not link to, credit or mention** R. H. Sattaur, Remain Human or Somium Solest, and the
+2. **Nimbus Nectar and Feathermode do not link to, credit or mention** R. H. Sattaur, Remain Human or Somium Solest, and the
    author sites do not link to them, unless a link already exists. Ask before adding a new cross-link between any two identities.
 3. Do not put the author's private email address, or any personal details, in public pages, commits or external requests.
 4. Do not invent biography, lore or copy for any identity; ask when text was not supplied.

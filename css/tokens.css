@@ -1,5 +1,5 @@
 /* Design tokens — every colour, size and space lives here.
-   Same system as oofytronic (see design.md); only the palette, face and brand gradient differ. */
+   Same system as nimbus nectar (see design.md); only the palette, face and brand gradient differ. */
 :root {
   /* Palette — the motuALIS brand colours, with deeper slates derived from the brand dark (#333F54) */
   --slate-950: #0c1018;
@@ -53,7 +53,7 @@
   --space-7: 7rem;
 
   /* Shape & motion */
-  --radius: 0.375rem; /* corners are slightly rounded here (oofytronic uses square or notched corners) */
+  --radius: 0.375rem; /* corners are slightly rounded here (nimbus nectar uses square or notched corners) */
   --radius-lg: 0.5rem;
   --measure: 40rem;
   --measure-wide: 48rem;
