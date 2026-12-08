@@ -33,23 +33,17 @@ Read `README.md`, then `design.md`. The architecture comes from the Nimbus Necta
 
 ## Identities (read before linking, crediting or naming anything)
 
-The author works under separate identities. Keep them straight:
+The author works under several names. Keep them straight:
 
-- **Nimbus Nectar**: the tech blog, written by R. H. Sattaur for Feathermode (`feathermode-web/nimbusnectar/`, `nimbusnectar.feathermode.com`). It replaced Oofytronic.
-- **Oofytronic**: now only a logo on a black landing page (`oofytronic-site`). No longer part of the Feathermode family.
-- **Feathermode**: the tech business (`feathermode-web`). It has customers, so it is the identity to protect most.
-- **R. H. Sattaur**: the author persona (`rhsattaur`, the Somium Solest site, the stories). Fiction lives on the sites; the
-  author's non-fiction lives elsewhere.
-- **Remain Human by R. H. Sattaur** (`remainhuman.me`, its own repo): essays and audio on philosophy, history, culture,
-  religion and economics, including American history and culture. It may be controversial.
+- **Feathermode**: the company, the app (**Feathermode App**, `/app/`) and the relay network (**Feathermode Network**). **Gondola** is its distribution app. Repo `feathermode-web`. Aerodash was the app's old name and is retired.
+- **Nimbus Nectar**: the Feathermode tech blog, written by R. H. Sattaur (`feathermode-web/nimbusnectar/`, `nimbusnectar.feathermode.com`). It replaced Oofytronic.
+- **R. H. Sattaur**: the author (`rhsattaur`, the Somium Solest site, the stories). Also writes Nimbus Nectar and Remain Human.
+- **Remain Human by R. H. Sattaur** (`remainhuman.me`, its own repo): essays and audio on philosophy, history, culture, religion and economics, including American history and culture.
+- **Oofytronic**: a profile page only (logo, a short description and a link to `github.com/oofytronic`), repo `oofytronic-site`. Not part of the Feathermode family.
 
 Rules:
 
-1. **Only `rhsattaur` links to Remain Human** (nav, home section and footer). No other site links to it, mentions it or
-   borrows its themes. Ask first before adding any other link.
-2. **Nimbus Nectar and Feathermode do not link to, credit or mention** R. H. Sattaur, Remain Human or Somium Solest, and the
-   author sites do not link to them, unless a link already exists. Ask before adding a new cross-link between any two identities.
+1. **Cross-links between these sites are allowed** (the author decided, 8 Dec 2026), but add them only when asked. Today: `rhsattaur` lists Remain Human, Seams and Dreams and Nimbus Nectar; Feathermode links to Nimbus Nectar and the App page; Nimbus Nectar names R. H. Sattaur as its author.
+2. **Keep the tone professional** on every site. The author's concern is a professional writing persona; do not add edgy or off-brand copy.
 3. Do not put the author's private email address, or any personal details, in public pages, commits or external requests.
 4. Do not invent biography, lore or copy for any identity; ask when text was not supplied.
-5. Do not share accounts, analytics or contact details between identities. Remain Human gets its own repo and hosting
-   account; ask which GitHub account before creating it.
