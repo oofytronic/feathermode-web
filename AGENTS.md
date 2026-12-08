@@ -35,7 +35,7 @@ Read `README.md`, then `design.md`. The architecture comes from the Nimbus Necta
 
 The author works under separate identities. Keep them straight:
 
-- **Nimbus Nectar**: the tech persona (`nimbusnectar`, `nimbusnectar.com`). It replaced Oofytronic.
+- **Nimbus Nectar**: the tech blog, written by R. H. Sattaur for Feathermode (`feathermode-web/nimbusnectar/`, `nimbusnectar.feathermode.com`). It replaced Oofytronic.
 - **Oofytronic**: now only a logo on a black landing page (`oofytronic-site`). No longer part of the Feathermode family.
 - **Feathermode**: the tech business (`feathermode-web`). It has customers, so it is the identity to protect most.
 - **R. H. Sattaur**: the author persona (`rhsattaur`, the Somium Solest site, the stories). Fiction lives on the sites; the

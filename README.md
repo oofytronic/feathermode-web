@@ -13,15 +13,15 @@ owns Basecamp and HEY: each product has its own domain and look; this site is th
 The home page is **one screen that never scrolls.** The logo is top left and the nav is top right
 (a slide-up drawer on phones):
 
-- **Platforms:** Aerodash (the everything app), Gondola (distribution, a mini-app inside Aerodash)
-- **Writing:** Nimbus Nectar (links to `https://nimbusnectar.com`), Feathermode Updates
+- **Platforms:** Feathermode App (the everything app; opens `/app/`), Feathermode Network (the relay network, coming soon), Gondola (distribution, a mini-app inside the app)
+- **Writing:** Nimbus Nectar (links to `https://nimbusnectar.feathermode.com`), Feathermode Updates
 
 Each nav item has a **scene**. Hover (or keyboard-focus) a link and its scene appears; move away and the welcome
 scene returns. Click and you go to that item's site or page. Items with no site yet show a "to be announced" scene.
 On touch screens the first tap shows the scene (no hover exists). The logo shrinks to just the mark (no box) while
 another scene is showing.
 
-Other pages: `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet).
+Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain.
 
 ## Quick start
 
@@ -37,7 +37,9 @@ Pages are folders with an `index.html`, so use a static server (not `file://`). 
 ## What is where
 
 ```
-index.html            the one-screen home page: header (logo, nav/drawer), six scenes, footer
+index.html            the one-screen home page: header (logo, nav/drawer), scenes (home, app, network, gondola, nimbus nectar, updates), footer
+app/                  the Feathermode App landing page (`app/index.html`, `app/app.css`, `app/app.js`): the old Aerodash page and theme
+nimbusnectar/         the Nimbus Nectar blog, its own site (own README and AGENTS); the project root for nimbusnectar.feathermode.com
 principles/           mission + principles (scrolling page)
 updates/              Feathermode Updates (scrolling page)
 communication/        the PREVIOUS Feathermode site, moved here unchanged (see its README)
@@ -55,7 +57,7 @@ AGENTS.md             notes for AI agents / new contributors
 ## How the home page works
 
 - Scenes are `<section class="scene">` elements inside `<main class="scenes">`. The scene ids are `home`,
-  `aerodash`, `gondola`, `nimbus-nectar`, `updates`. Every nav link carries
+  `app`, `network`, `gondola`, `nimbus-nectar`, `updates`. Every nav link carries
   `data-scene="<id>"`; the logo is `data-scene="home"`.
 - `html[data-scenes]` (set by an inline script in `<head>`) switches the stacked, scrolling baseline into the
   one-screen layout; `html[data-scene]` names the scene being shown; inactive scenes are `inert` and
@@ -95,7 +97,8 @@ when asked for.
 - The family dropdown is **not** on this site (the nav is the family); it lives on the child sites.
 - `communication/` is publicly reachable and still carries the old publishing pitch. It is untouched on purpose.
 - No analytics. The Nimbus Nectar nav item and scene button link to `https://nimbusnectar.com`.
-- Names (Aerodash, Gondola, Nimbus Nectar) are working names; trademarks and domains are unchecked.
+- Names (Feathermode App, Feathermode Network, Gondola, Nimbus Nectar) are working names; trademarks and domains are unchecked.
+- **The waitlist form on `/app/`** is a Netlify-style form (`data-netlify`). It only collects sign-ups on Netlify; elsewhere (Vercel, a plain static host) the post fails and the page says so. Point its `action` at a provider when one is chosen.
 - Tested only in headless Chromium (hover, tap emulation, sizes 320 to 1920 wide); not on real devices.
 
 See `design.md` for the to-do list and `HISTORY.md` for how the site got here.

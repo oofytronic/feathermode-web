@@ -1,5 +1,12 @@
 # History
 
+## Feathermode becomes the app; Nimbus Nectar moves in (8 Dec 2026)
+
+- **Aerodash is retired as a name.** Feathermode is the company and the app; the relay network is the **Feathermode Network**; Gondola stays. The nav's Platforms group is now Feathermode App, Feathermode Network, Gondola.
+- **New `/app/` page:** the Aerodash landing page and theme, with the text renamed to Feathermode and its cream and near-black swapped for Feathermode's light and slate dark. The nav item opens it. The waitlist form checks the response before saying thanks (it used to say thanks even if the post failed).
+- **New Feathermode Network scene** (coming soon), using the relay wording from the Aerodash page.
+- **Nimbus Nectar lives here now,** in `nimbusnectar/`, to be hosted at `nimbusnectar.feathermode.com`. The nav item and scene button point there. It is bylined R. H. Sattaur for Feathermode.
+
 ## Oofytronic out, Nimbus Nectar in (24 Nov 2026)
 
 - The Oofytronic nav item and scene were removed from the home, Updates and Principles pages (and its glow colour from the CSS). The **Nimbus Nectar** nav item and the scene's button now open `https://nimbusnectar.com` (it was a "Not live yet" scene). Its scene text became the tech-blog description that Oofytronic had.

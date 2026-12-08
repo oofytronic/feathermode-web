@@ -9,11 +9,11 @@ parent's front door. It follows the **Nimbus Nectar design system** (see `nimbus
 
 - `/` — **one screen that never scrolls.** The header has the Feathermode logo on the left and the nav on
   the right. There is no family dropdown on this site: the nav is the family. The dropdown lives on the child
-  sites (Nimbus Nectar, and the products as they appear). The nav has two groups: **Platforms** (Aerodash, Gondola)
+  sites (Nimbus Nectar, and the products as they appear). The nav has two groups: **Platforms** (Feathermode App, Feathermode Network, Gondola)
   and **Writing** (Nimbus Nectar, Feathermode Updates), in that order.
   - Every nav item has a **scene**. Hovering (or keyboard-focusing) an item shows its scene; moving away
     returns to the welcome scene. Clicking goes to that item's site or page. Items with no site yet
-    (Aerodash, Gondola) have scenes that say so, and a click keeps that scene showing.
+    (Feathermode Network, Gondola) have scenes that say so, and a click keeps that scene showing.
   - The logo is the full lockup on the welcome scene and just the mark (no box) on every other scene.
     Clicking it returns to the welcome scene.
   - **Touch.** There is no hover, so the first tap on an item shows its scene and a second tap (or the button
@@ -22,7 +22,7 @@ parent's front door. It follows the **Nimbus Nectar design system** (see `nimbus
     drawer. With a mouse and the nav along the top the scene is only showing while its link is hovered and
     clicking the link goes to the same place, so the button is hidden there.
   - Without JavaScript the scenes are an ordinary stacked, scrolling page and the nav links jump to them.
-    `#aerodash` etc. deep-link to a scene.
+    `#app` etc. deep-link to a scene.
   - Below 50rem the nav no longer fits beside the logo, so the header becomes a slim bar along the bottom:
     the logo on the left and an up-arrow button on the right. The button slides the links up as a drawer
     (Platforms and Writing, one per row); it turns into a down arrow, which puts the drawer away again, as do
@@ -31,7 +31,7 @@ parent's front door. It follows the **Nimbus Nectar design system** (see `nimbus
 - `/principles/` — the mission and the four principles, as a scrolling page (long-form text).
 - `/updates/` — Feathermode Updates, the newsletter page. No posts yet; subscribing is a `mailto:` link.
 - `/communication/` — the **previous Feathermode site, moved here unchanged**. It is a placeholder: the
-  communication / everything-app platform (Aerodash) will get its own repository, and this folder is what will seed it.
+  communication / everything-app platform (now the Feathermode App, see `/app/`) was going to get its own repository, and this folder is what will seed it.
   It still describes the old publishing pitch and still calls itself "Feathermode". It is publicly reachable
   at `/communication/` until it moves out and is no longer linked from the site. Do not edit it here unless
   that is deliberate.
@@ -46,9 +46,10 @@ lists the members. Its member list is hand-maintained markup in each site; a sha
 | Member | Kind | Status |
 | --- | --- | --- |
 | **Feathermode** | Parent | Live (this site) |
-| **Aerodash** | Everything app (communication first) | Exploration; own domain to come (working name) |
-| **Gondola** | Distribution; a mini-app inside Aerodash | In development; own domain to come (working name) |
-| **Nimbus Nectar** | Blog (the tech writing; replaced Oofytronic) | Live at `nimbusnectar.com` (separate repository) |
+| **Feathermode App** | The everything app (communication first); was called Aerodash | Exploration; landing page at `/app/` |
+| **Feathermode Network** | The relay network behind the app | Coming soon |
+| **Gondola** | Distribution; a mini-app inside the app | In development; own domain to come (working name) |
+| **Nimbus Nectar** | Blog, written by R. H. Sattaur for Feathermode; replaced Oofytronic | Lives in `nimbusnectar/`; hosted as `nimbusnectar.feathermode.com` until `nimbusnectar.com` is wired |
 
 The legal entity is **motuALIS, LLC**, doing business as Feathermode. The motuALIS site (separate repository)
 is a one-screen page for the LLC that links here. Earlier names retired: MTF Technologies, WWWinged, Alula,
@@ -80,8 +81,8 @@ Penna and Flight Log.
 - [ ] Make sure `hello@feathermode.com` receives mail, and replace the `mailto:` newsletter link with a real list and form.
 - [ ] Give the communication app and the distribution platform final names and domains, then link them from
   their nav items and the child sites' family dropdowns (their scenes currently say "to be announced").
-- [ ] Check trademarks and domains for Aerodash and Gondola.
-- [ ] Confirm `nimbusnectar.com` is live (the nav item and the scene button link to it).
+- [ ] Check trademarks and domains for Feathermode App, Feathermode Network and Gondola.
+- [ ] Wire `nimbusnectar.feathermode.com` (project root `nimbusnectar/`) and, later, `nimbusnectar.com`.
 - [ ] Move `communication/` into its own repository (`git subtree split --prefix=communication` keeps its
   history), then remove it from here.
 - [ ] Decide whether to add analytics.
