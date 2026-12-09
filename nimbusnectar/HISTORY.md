@@ -1,5 +1,9 @@
 # History
 
+## Design system moved out (9 Dec 2026)
+
+- The design-system page left this site: it is now the **Feathermode design system** at `feathermode-web/design-system/` (feathermode.com/design-system/). Footer links here point to it. This site keeps its own copy of `css/tokens.css` and `css/style.css`.
+
 ## Moved into the Feathermode repo (8 Dec 2026)
 
 - The site moved from the `oofytronic/nimbusnectar` repo into the `nimbusnectar/` folder of `feathermode-web`, to be hosted as `nimbusnectar.feathermode.com` until `nimbusnectar.com` is wired.

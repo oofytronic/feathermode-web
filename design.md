@@ -2,8 +2,18 @@
 
 Feathermode is the parent of a family of products, in the way 37signals owns Basecamp and HEY: the products
 belong to Feathermode and say so, and each has its own presence (its own domain and look). This site is the
-parent's front door. It follows the **Nimbus Nectar design system** (see `nimbusnectar`: `design.md` and the
-`/design-system/` page). This file records only how Feathermode uses it.
+parent's front door. It follows the **Feathermode design system** (`design-system/` here, served at `/design-system/`; the
+system began on Nimbus Nectar and was renamed and moved when it became the ecosystem's). This file records only how Feathermode uses it.
+
+### Spectrum palette (proposal, preview only)
+
+The system's colour is warm near-black, warm cream and one sky-blue accent (`--sky-400` on dark, `--sky-600` on light).
+The design-system page offers a **Spectrum** toggle that opens the accent into twelve hues (sky, blue, violet, magenta,
+rose, red, orange, amber, lime, green, teal, cyan) at 30° steps of OKLCH hue, all sharing sky's lightness and chroma
+(L .75 / C .115 for `-400`, L .53 / C .11 for `-600`, clipped to sRGB). Tokens are `--spec-<hue>-400|600`. Nothing uses
+them except the preview: `html[data-palette="spectrum"][data-accent="<hue>"]` overrides `--accent` and `--accent-deep`.
+`-600` values were nudged darker where needed so each is at least 4.6:1 on cream (sky stays at its existing 4.5:1).
+Decision still open: adopt the spectrum, keep sky only, or pick a subset.
 
 ## Structure
 

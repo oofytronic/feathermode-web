@@ -23,15 +23,15 @@ of rules and traps.
 ## Traps
 
 - Header, footer and family dropdown markup are **duplicated in every page**. A change must be made in all of
-  them: `index.html`, `about/`, `projects/`, `design-system/`, `articles/*/`.
+  them: `index.html`, `about/`, `projects/`, `articles/*/`.
 - Every page needs the **inline `<script>` in `<head>`** that sets `data-motion` before paint, and floating islands
   need `data-dock="away"` in markup. Without them, islands flash on load.
 - CSS order matters. A later base rule can silently override an earlier media-query rule with the same
   specificity (this has caused two regressions). When a rule "does nothing", check what comes after it.
 - Do not run an old generator script if you find one in a scratch folder: they overwrite hand-edited pages.
 - `localStorage` access must stay inside try/catch (private windows throw).
-- The design-system page shows token values read live from the cascade; when you rename a token, update the list
-  in `design-system/index.html` too.
+- The design system now lives at `../design-system/` (Feathermode design system). This site keeps its own copy of
+  `css/tokens.css`; when you rename a token, update `../design-system/index.html` and its `css/tokens.css` too.
 
 ## Checking your work
 

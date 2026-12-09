@@ -1,7 +1,7 @@
 # Design decisions
 
 The running record of decisions made for the Nimbus Nectar site. The live reference for tokens, islands and
-components is the design-system page (`/design-system/`), whose token values are read straight from
+components is the Feathermode design-system page (`../design-system/` in `feathermode-web`; moved out of this site), whose token values are read straight from
 `css/tokens.css`. This file holds the *why* and the open work; if the two disagree, the code wins and this
 file should be corrected.
 
@@ -160,7 +160,7 @@ name.
 ## Pages and URLs
 
 - Every page is a folder containing an `index.html`, so URLs have no `.html`: `/`, `/about/`, `/projects/`,
-  `/design-system/`, `/articles/<slug>/`. Directory URLs need a static server or host; opening files straight
+  `/articles/<slug>/`. Directory URLs need a static server or host; opening files straight
   from disk will not follow them.
 - **Home**: hero (the tagline is the h1: "Writing on Building an Ambient Lighter-than-Air Future for
   Technology"), latest writing (three dimmed "coming soon" cards, `.card--placeholder`),

@@ -3,43 +3,45 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Design system · Nimbus Nectar</title>
-  <meta name="description" content="The design tokens, island architecture and components behind this site.">
+  <title>Design system · Feathermode</title>
+  <meta name="description" content="The Feathermode design system: tokens, island architecture and components for every Feathermode site.">
   <meta name="theme-color" content="#0b0a09">
-  <link rel="icon" href="../favicon.ico?v=2" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../css/style.css">
-  <script>/* motion early: choose the layout before first paint so islands never flash */try{var m=localStorage.getItem("nimbusnectar:motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":"full")</script>
-  <script src="../js/main.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <script>/* motion early: choose the layout before first paint so islands never flash */try{var m=localStorage.getItem("feathermode:motion")}catch(e){}document.documentElement.dataset.motion=m||(matchMedia("(prefers-reduced-motion: reduce)").matches?"reduced":"full")</script>
+  <script>try{var p=localStorage.getItem("feathermode:palette");if(p==="spectrum"){document.documentElement.dataset.palette="spectrum";document.documentElement.dataset.accent=localStorage.getItem("feathermode:accent")||"sky"}}catch(e){}</script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="wordmark" href="../" data-island="wordmark" data-zone="top-left" data-trigger="scrolled" aria-label="Nimbus Nectar, home"><img class="wordmark__mark" src="../assets/mark.svg" alt="" width="250" height="268"><span class="wordmark__rest"><span><span class="wordmark__text">Nimbus Nectar</span></span></span></a>
+    <a class="wordmark" href="../" data-island="wordmark" data-zone="top-left" data-trigger="scrolled" aria-label="Feathermode design system, home"><img class="wordmark__mark" src="assets/mark.svg" alt="" width="250" height="268"><span class="wordmark__rest"><span><span class="wordmark__text">Feathermode</span></span></span></a>
     <details class="family" data-island="family" data-zone="top-center" data-trigger="scrolled">
       <summary class="family__summary"><span>Family</span><span class="family__chevron" aria-hidden="true"></span></summary>
       <div class="family__panel">
         <p class="family__title">The Feathermode family</p>
         <ul class="family__list">
-        <li><a class="family__item" href="https://feathermode.com" target="_blank" rel="noopener"><span class="family__name">Feathermode</span><span class="family__meta">Company</span></a></li>
-        <li><a class="family__item" href="https://feathermode.com/app/" target="_blank" rel="noopener"><span class="family__name">Feathermode App</span><span class="family__meta">Everything app</span></a></li>
+        <li><a class="family__item" href="../"><span class="family__name">Feathermode</span><span class="family__meta">Company</span></a></li>
+        <li><a class="family__item" href="../app/"><span class="family__name">Feathermode App</span><span class="family__meta">Everything app</span></a></li>
         <li><span class="family__item family__item--soon"><span class="family__name">Feathermode Network</span><span class="family__meta">Relay network · Soon</span></span></li>
         <li><span class="family__item family__item--soon"><span class="family__name">Gondola</span><span class="family__meta">Distribution · Soon</span></span></li>
-        <li><a class="family__item" href="../" aria-current="true"><span class="family__name">Nimbus Nectar</span><span class="family__meta">Blog · You are here</span></a></li>
+        <li><a class="family__item" href="https://nimbusnectar.feathermode.com" target="_blank" rel="noopener"><span class="family__name">Nimbus Nectar</span><span class="family__meta">Blog</span></a></li>
+        <li><a class="family__item" href="./" aria-current="true"><span class="family__name">Design system</span><span class="family__meta">Reference · You are here</span></a></li>
         </ul>
       </div>
     </details>
     <nav class="island" aria-label="Primary" data-island="nav" data-zone="top-right" data-trigger="scrolled">
       <div class="island__context" aria-hidden="true"><span></span></div>
       <ul>
-        <li><a href="../#writing" data-section="writing">Writing</a></li>
-        <li><a href="../projects/" data-section="projects">Projects</a></li>
-        <li><a href="../about/" data-section="about">About</a></li>
+        <li><a href="../" data-section="home">Feathermode</a></li>
+        <li><a href="../app/" data-section="app">App</a></li>
+        <li><a href="../updates/" data-section="updates">Updates</a></li>
       </ul>
     </nav>
   </div>
@@ -48,8 +50,8 @@
 <div class="page doc">
   <header class="article__header">
     <span class="eyebrow">Design system</span>
-    <h1 class="article__title">The Nimbus Nectar system</h1>
-    <p class="article__dek">A strict, small vocabulary for a site built from floating islands. Token values on this page are read live from the stylesheet.</p>
+    <h1 class="article__title">The Feathermode design system</h1>
+    <p class="article__dek">One strict, small vocabulary for the whole Feathermode ecosystem, built from floating islands. Token values on this page are read live from the stylesheet.</p>
   </header>
   <nav class="toc" aria-label="Contents" data-island="contents" data-zone="left" data-trigger="band" data-target="#ds-body" data-dock="away">
     <p class="toc__title">On this page</p>
@@ -215,7 +217,7 @@ const TRIGGER_RULES = { band: inBand, past, &quot;near-end&quot;: nearEnd };</co
 
     <section class="doc__section" data-context="Color" aria-labelledby="color">
       <h2 id="color">Color</h2>
-      <p class="doc__lede">Warm near-black, warm cream, and one sky-blue accent used sparingly: labels, the active item, hover.</p>
+      <p class="doc__lede">Warm near-black, warm cream, and one sky-blue accent used sparingly: labels, the active item, hover. Below, the same system can be previewed as a full spectrum.</p>
       <h3>Pigments</h3>
       <ul class="swatches">
         <li class="swatch" data-token="--night-950"><span class="swatch__chip" style="--c: var(--night-950)"></span><code>--night-950</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--night-900"><span class="swatch__chip" style="--c: var(--night-900)"></span><code>--night-900</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--night-800"><span class="swatch__chip" style="--c: var(--night-800)"></span><code>--night-800</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--night-700"><span class="swatch__chip" style="--c: var(--night-700)"></span><code>--night-700</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--cream-100"><span class="swatch__chip" style="--c: var(--cream-100)"></span><code>--cream-100</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--cream-300"><span class="swatch__chip" style="--c: var(--cream-300)"></span><code>--cream-300</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--stone-500"><span class="swatch__chip" style="--c: var(--stone-500)"></span><code>--stone-500</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--sky-400"><span class="swatch__chip" style="--c: var(--sky-400)"></span><code>--sky-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--sky-600"><span class="swatch__chip" style="--c: var(--sky-600)"></span><code>--sky-600</code><span class="swatch__value" data-token-value></span></li>
@@ -224,6 +226,48 @@ const TRIGGER_RULES = { band: inBand, past, &quot;near-end&quot;: nearEnd };</co
       <ul class="swatches">
         <li class="swatch" data-token="--bg"><span class="swatch__chip" style="--c: var(--bg)"></span><code>--bg</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--surface"><span class="swatch__chip" style="--c: var(--surface)"></span><code>--surface</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--surface-hover"><span class="swatch__chip" style="--c: var(--surface-hover)"></span><code>--surface-hover</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--text"><span class="swatch__chip" style="--c: var(--text)"></span><code>--text</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--text-soft"><span class="swatch__chip" style="--c: var(--text-soft)"></span><code>--text-soft</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--text-muted"><span class="swatch__chip" style="--c: var(--text-muted)"></span><code>--text-muted</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--accent"><span class="swatch__chip" style="--c: var(--accent)"></span><code>--accent</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--hairline"><span class="swatch__chip" style="--c: var(--hairline)"></span><code>--hairline</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--hairline-strong"><span class="swatch__chip" style="--c: var(--hairline-strong)"></span><code>--hairline-strong</code><span class="swatch__value" data-token-value></span></li>
       </ul>
+      <h3 id="spectrum">Spectrum preview</h3>
+      <p>A proposal: keep the warm neutrals and open the accent into twelve hues that share sky's lightness and chroma, each in two shades, <code>-400</code> for dark grounds and <code>-600</code> for light grounds. Switch it on to recolour this page; pick a hue to use it as the accent. The choice is remembered in this browser only.</p>
+      <div class="palette-toggle" role="group" aria-label="Palette">
+        <button type="button" data-palette-choice="current" aria-pressed="true">Current palette</button>
+        <button type="button" data-palette-choice="spectrum" aria-pressed="false">Spectrum</button>
+      </div>
+      <div class="hues spectrum-only" role="group" aria-label="Accent hue" hidden>
+        <button type="button" class="hue" data-hue="sky" aria-pressed="false" style="--h: var(--spec-sky-400)"><span class="hue__dot" aria-hidden="true"></span>Sky</button>
+        <button type="button" class="hue" data-hue="blue" aria-pressed="false" style="--h: var(--spec-blue-400)"><span class="hue__dot" aria-hidden="true"></span>Blue</button>
+        <button type="button" class="hue" data-hue="violet" aria-pressed="false" style="--h: var(--spec-violet-400)"><span class="hue__dot" aria-hidden="true"></span>Violet</button>
+        <button type="button" class="hue" data-hue="magenta" aria-pressed="false" style="--h: var(--spec-magenta-400)"><span class="hue__dot" aria-hidden="true"></span>Magenta</button>
+        <button type="button" class="hue" data-hue="rose" aria-pressed="false" style="--h: var(--spec-rose-400)"><span class="hue__dot" aria-hidden="true"></span>Rose</button>
+        <button type="button" class="hue" data-hue="red" aria-pressed="false" style="--h: var(--spec-red-400)"><span class="hue__dot" aria-hidden="true"></span>Red</button>
+        <button type="button" class="hue" data-hue="orange" aria-pressed="false" style="--h: var(--spec-orange-400)"><span class="hue__dot" aria-hidden="true"></span>Orange</button>
+        <button type="button" class="hue" data-hue="amber" aria-pressed="false" style="--h: var(--spec-amber-400)"><span class="hue__dot" aria-hidden="true"></span>Amber</button>
+        <button type="button" class="hue" data-hue="lime" aria-pressed="false" style="--h: var(--spec-lime-400)"><span class="hue__dot" aria-hidden="true"></span>Lime</button>
+        <button type="button" class="hue" data-hue="green" aria-pressed="false" style="--h: var(--spec-green-400)"><span class="hue__dot" aria-hidden="true"></span>Green</button>
+        <button type="button" class="hue" data-hue="teal" aria-pressed="false" style="--h: var(--spec-teal-400)"><span class="hue__dot" aria-hidden="true"></span>Teal</button>
+        <button type="button" class="hue" data-hue="cyan" aria-pressed="false" style="--h: var(--spec-cyan-400)"><span class="hue__dot" aria-hidden="true"></span>Cyan</button>
+      </div>
+      <div class="spectrum-only" hidden>
+        <ul class="swatches spec-grid">
+          <li class="swatch" data-token="--spec-sky-400"><span class="swatch__chip" style="--c: var(--spec-sky-400)"></span><code>--spec-sky-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-sky-600"><span class="swatch__chip" style="--c: var(--spec-sky-600)"></span><code>--spec-sky-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-blue-400"><span class="swatch__chip" style="--c: var(--spec-blue-400)"></span><code>--spec-blue-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-blue-600"><span class="swatch__chip" style="--c: var(--spec-blue-600)"></span><code>--spec-blue-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-violet-400"><span class="swatch__chip" style="--c: var(--spec-violet-400)"></span><code>--spec-violet-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-violet-600"><span class="swatch__chip" style="--c: var(--spec-violet-600)"></span><code>--spec-violet-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-magenta-400"><span class="swatch__chip" style="--c: var(--spec-magenta-400)"></span><code>--spec-magenta-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-magenta-600"><span class="swatch__chip" style="--c: var(--spec-magenta-600)"></span><code>--spec-magenta-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-rose-400"><span class="swatch__chip" style="--c: var(--spec-rose-400)"></span><code>--spec-rose-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-rose-600"><span class="swatch__chip" style="--c: var(--spec-rose-600)"></span><code>--spec-rose-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-red-400"><span class="swatch__chip" style="--c: var(--spec-red-400)"></span><code>--spec-red-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-red-600"><span class="swatch__chip" style="--c: var(--spec-red-600)"></span><code>--spec-red-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-orange-400"><span class="swatch__chip" style="--c: var(--spec-orange-400)"></span><code>--spec-orange-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-orange-600"><span class="swatch__chip" style="--c: var(--spec-orange-600)"></span><code>--spec-orange-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-amber-400"><span class="swatch__chip" style="--c: var(--spec-amber-400)"></span><code>--spec-amber-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-amber-600"><span class="swatch__chip" style="--c: var(--spec-amber-600)"></span><code>--spec-amber-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-lime-400"><span class="swatch__chip" style="--c: var(--spec-lime-400)"></span><code>--spec-lime-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-lime-600"><span class="swatch__chip" style="--c: var(--spec-lime-600)"></span><code>--spec-lime-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-green-400"><span class="swatch__chip" style="--c: var(--spec-green-400)"></span><code>--spec-green-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-green-600"><span class="swatch__chip" style="--c: var(--spec-green-600)"></span><code>--spec-green-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-teal-400"><span class="swatch__chip" style="--c: var(--spec-teal-400)"></span><code>--spec-teal-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-teal-600"><span class="swatch__chip" style="--c: var(--spec-teal-600)"></span><code>--spec-teal-600</code><span class="swatch__value" data-token-value></span></li>
+          <li class="swatch" data-token="--spec-cyan-400"><span class="swatch__chip" style="--c: var(--spec-cyan-400)"></span><code>--spec-cyan-400</code><span class="swatch__value" data-token-value></span></li><li class="swatch" data-token="--spec-cyan-600"><span class="swatch__chip" style="--c: var(--spec-cyan-600)"></span><code>--spec-cyan-600</code><span class="swatch__value" data-token-value></span></li>
+        </ul>
+        <h4>On a light ground</h4>
+        <p>The <code>-600</code> shades on warm cream, as text, links and tags (all at least 4.6:1 except sky at 4.5:1).</p>
+        <div class="on-cream">
+          <p>Body copy with <a class="on-cream__link" style="--c: var(--spec-sky-600)" href="#spectrum">a sky link</a>, <a class="on-cream__link" style="--c: var(--spec-violet-600)" href="#spectrum">a violet link</a> and <a class="on-cream__link" style="--c: var(--spec-green-600)" href="#spectrum">a green link</a>.</p>
+          <div class="on-cream__row"><span class="on-cream__tag" style="--c: var(--spec-sky-600)">sky</span><span class="on-cream__tag" style="--c: var(--spec-blue-600)">blue</span><span class="on-cream__tag" style="--c: var(--spec-violet-600)">violet</span><span class="on-cream__tag" style="--c: var(--spec-magenta-600)">magenta</span><span class="on-cream__tag" style="--c: var(--spec-rose-600)">rose</span><span class="on-cream__tag" style="--c: var(--spec-red-600)">red</span><span class="on-cream__tag" style="--c: var(--spec-orange-600)">orange</span><span class="on-cream__tag" style="--c: var(--spec-amber-600)">amber</span><span class="on-cream__tag" style="--c: var(--spec-lime-600)">lime</span><span class="on-cream__tag" style="--c: var(--spec-green-600)">green</span><span class="on-cream__tag" style="--c: var(--spec-teal-600)">teal</span><span class="on-cream__tag" style="--c: var(--spec-cyan-600)">cyan</span></div>
+        </div>
+      </div>
     </section>
 
     <section class="doc__section" data-context="Type" aria-labelledby="type">
@@ -271,13 +315,13 @@ const TRIGGER_RULES = { band: inBand, past, &quot;near-end&quot;: nearEnd };</co
       <h3>Card</h3>
       <article class="card" style="max-width: 24rem">
         <div class="card__top"><ul class="card__tags" aria-label="Topics"><li>Local-First</li><li>Software</li></ul><span class="card__index" aria-hidden="true">01</span></div>
-        <h4 class="card__title"><a href="../#writing">Example article title</a></h4>
+        <h4 class="card__title"><a href="#components">Example article title</a></h4>
         <p class="card__excerpt">Cards are notched, hairline-bordered, and turn blue on hover or focus.</p>
         <p class="card__meta"><span>12 Oct 2026</span><span>7 min read</span></p>
       </article>
       <h3>Project row</h3>
       <ul class="project-rows">
-        <li><article class="project-row"><div class="project-row__main"><h4 class="project-row__name"><a href="../projects/">Example project</a></h4><p class="project-row__blurb">Rows list things that are not essays: a name, a line, a status.</p></div><p class="project-row__meta"><span class="status" data-status="prototype">Prototype</span><span>CRDTs · WebRTC</span></p></article></li>
+        <li><article class="project-row"><div class="project-row__main"><h4 class="project-row__name"><a href="#components">Example project</a></h4><p class="project-row__blurb">Rows list things that are not essays: a name, a line, a status.</p></div><p class="project-row__meta"><span class="status" data-status="prototype">Prototype</span><span>CRDTs · WebRTC</span></p></article></li>
       </ul>
       <h3>Status</h3>
       <p class="status-demo"><span class="status" data-status="prototype">Prototype</span> <span class="status" data-status="research">Research</span> <span class="status" data-status="concept">Concept</span></p>
@@ -291,14 +335,7 @@ const TRIGGER_RULES = { band: inBand, past, &quot;near-end&quot;: nearEnd };</co
 </main>
 <footer class="site-footer">
   <div class="wrap">
-    <form class="subscribe subscribe--footer" action="mailto:hello@feathermode.com?subject=Subscribe%20to%20Nimbus Nectar" method="post" enctype="text/plain">
-      <label class="subscribe__label" for="footer-email">Get new writing by email</label>
-      <div class="subscribe__row">
-        <input id="footer-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
-        <button type="submit">Subscribe</button>
-      </div>
-    </form>
-    <p>© 2026 Nimbus Nectar · By R. H. Sattaur for Feathermode · <a href="../design-system/">Design system</a></p>
+    <p>© 2026 Feathermode · Design system · Used by <a href="../">Feathermode</a>, <a href="../app/">the app</a> and <a href="https://nimbusnectar.feathermode.com">Nimbus Nectar</a></p>
     <p>Local-first · Peer-to-peer · No analytics, no cookies</p>
     <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false" hidden>Reduce motion</button>
   </div>

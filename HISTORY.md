@@ -1,5 +1,10 @@
 # History
 
+## Feathermode design system (9 Dec 2026)
+
+- The Nimbus Nectar design-system page moved to **`design-system/`** here and was renamed **the Feathermode design system**, for the whole ecosystem. Its own `css/`, `js/` and `assets/`; header, family dropdown, nav and footer now describe Feathermode. Nimbus Nectar's copy was removed and its footers link to `https://feathermode.com/design-system/`. Motion storage key on the page is `feathermode:motion`.
+- **Spectrum palette preview** added to the Color section: a Current / Spectrum toggle, a hue picker, a swatch grid (twelve hues, two shades each) and an "on cream" preview. New tokens `--spec-*` and `--accent-deep` (used by `::selection`). The choice persists in `localStorage` (`feathermode:palette`, `feathermode:accent`). Preview only; the live sites are unchanged.
+
 ## Feathermode becomes the app; Nimbus Nectar moves in (8 Dec 2026)
 
 - **Aerodash is retired as a name.** Feathermode is the company and the app; the relay network is the **Feathermode Network**; Gondola stays. The nav's Platforms group is now Feathermode App, Feathermode Network, Gondola.

@@ -1,7 +1,7 @@
 # Notes for agents and new contributors
 
-Read `README.md`, then `design.md`. The architecture comes from the Nimbus Nectar design system
-(`nimbusnectar`: `design.md` and its `/design-system/` page).
+Read `README.md`, then `design.md`. The architecture comes from the Feathermode design system
+(`design-system/` in this repo; Nimbus Nectar keeps its own copy of the tokens).
 
 ## Rules
 

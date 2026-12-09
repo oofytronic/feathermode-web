@@ -6,7 +6,7 @@ owns Basecamp and HEY: each product has its own domain and look; this site is th
 
 - Static HTML, CSS and vanilla JavaScript. **No build step, no dependencies.**
 - Live at `https://feathermode.com` (the canonical URL in the pages).
-- Built on the **Nimbus Nectar design system** (see the `nimbusnectar` repo), with its own palette and rounded corners.
+- Built on the **Feathermode design system** (`design-system/` in this repo), with its own palette and rounded corners.
 
 ## What the site does
 
@@ -21,7 +21,7 @@ scene returns. Click and you go to that item's site or page. Items with no site 
 On touch screens the first tap shows the scene (no hover exists). The logo shrinks to just the mark (no box) while
 another scene is showing.
 
-Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain.
+Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, plus a **Spectrum palette preview** (a toggle that recolours the page with twelve hues of matched lightness and chroma; the choice is stored in this browser only).
 
 ## Quick start
 
@@ -37,6 +37,7 @@ Pages are folders with an `index.html`, so use a static server (not `file://`). 
 ## What is where
 
 ```
+design-system/        the Feathermode design system (index.html, css/, js/, assets/): its own copy of the tokens and stylesheet
 index.html            the one-screen home page: header (logo, nav/drawer), scenes (home, app, network, gondola, nimbus nectar, updates), footer
 app/                  the Feathermode App landing page (`app/index.html`, `app/app.css`, `app/app.js`): the old Aerodash page and theme
 nimbusnectar/         the Nimbus Nectar blog, its own site (own README and AGENTS); the project root for nimbusnectar.feathermode.com

@@ -30,7 +30,6 @@ Pages are folders with an `index.html` (`/about/`, `/projects/`), so you need a 
 index.html                  home: hero, latest writing, projects, about teaser
 about/index.html            about page (contents island)
 projects/index.html         projects page (one placeholder for now)
-design-system/index.html    the live design-system reference (tokens are read from the CSS)
 articles/<slug>/            (none yet) one folder per article; the first article was taken down, its page is in the `oofytronic-site` repo history, commit `84473e5`
 assets/mark.svg          the logo (Feathermode icon (the parent brand's mark)) shown in the nav; assets/favicon.svg is the favicon; the favicons have transparent backgrounds (`assets/favicon.svg` switches between light and dark blue with the browser theme; `favicon.ico` in the root is the fallback). Only `assets/apple-touch-icon.png` has a solid dark background, because iOS fills transparency with black
 css/tokens.css              every colour, size and space value (edit design here)
@@ -48,7 +47,7 @@ AGENTS.md                   notes for AI agents / new contributors
   script. Zones (`top-left`, `top-center`, `top-right`, `left`, `right`) are placed once in the **Zones** section of
   `css/style.css`.
 - **Triggers** are pure functions of measurements: `scrolled`, `band`, `past`, `near-end`, `always`, plus scrollspy.
-  `/design-system/` documents each one.
+  the Feathermode design system (`../design-system/`, live at feathermode.com/design-system/) documents each one.
 - **Motion modes.** `html[data-motion="full"]` turns the floating layout on; `"reduced"` is the static baseline.
   The mode comes from the footer toggle (stored in `localStorage` under `nimbusnectar:motion`) or from
   `prefers-reduced-motion`. A small inline script in every page's `<head>` sets it *before first paint*, and
