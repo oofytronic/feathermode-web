@@ -1,0 +1,108 @@
+/* Shared site header: logo, two nav groups, theme button, phone drawer. Used by the home page, Principles, Updates and /app/. */
+/* Layout helpers the header needs */
+.wrap { width: min(100% - 2 * var(--space-4), var(--wrap)); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: var(--space-3); top: -4rem; background: var(--accent); color: var(--on-accent); padding: var(--space-2) var(--space-3); z-index: 60; }
+.skip-link:focus { top: var(--space-3); }
+
+/* ---------- Header: logo (left), nav (right) ---------- */
+.site-header { position: relative; z-index: 40; }
+.site-header .wrap {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: var(--space-4);
+  height: var(--header-h);
+}
+.site-header .site-nav { justify-self: end; }
+
+/* The logo: the full lockup, or just the mark (no box) once another scene is showing */
+.wordmark { display: grid; place-items: center start; justify-self: start; text-decoration: none; }
+.wordmark > img { grid-area: 1 / 1; transition: opacity var(--speed) var(--ease); }
+.wordmark__logo { height: 1.6rem; width: auto; }
+.wordmark__icon { height: 1.6rem; width: auto; opacity: 0; }
+.wordmark:focus-visible { outline-offset: 6px; }
+html[data-scene]:not([data-scene="home"]) .wordmark__logo { opacity: 0; }
+html[data-scene]:not([data-scene="home"]) .wordmark__icon { opacity: 1; }
+
+/* Nav: platforms and writing, as two groups */
+.site-nav { display: flex; align-items: center; }
+.site-nav__group { display: flex; align-items: center; }
+.site-nav__group + .site-nav__group { margin-left: var(--space-2); padding-left: var(--space-2); border-left: 1px solid var(--hairline-strong); }
+.site-nav a {
+  display: block; padding: var(--space-2) 0.5rem; white-space: nowrap;
+  font-size: 0.82rem; letter-spacing: 0.03em; text-decoration: none; color: var(--text-soft);
+  border-radius: var(--radius); transition: color var(--speed), background var(--speed) var(--ease);
+}
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.site-nav a[aria-current] { color: var(--accent); }
+.site-nav a:focus-visible { outline-offset: -2px; }
+
+/* The drawer button only exists on narrow screens with JavaScript */
+.drawer-toggle { display: none; }
+.drawer-toggle__chevron { width: 0.6rem; height: 0.6rem; border-left: 1.5px solid currentColor; border-top: 1.5px solid currentColor; transform: translateY(2px) rotate(45deg); transition: transform var(--speed) var(--ease); }
+
+/* Below 50rem the nav no longer fits beside the logo. Without JavaScript it simply wraps under the logo.
+   With JavaScript the header becomes a slim bar along the bottom: logo on the left, an up-arrow button on the
+   right that slides the links up as a drawer, and a down arrow to put them away again. */
+@media (max-width: 50rem) {
+  .site-header .wrap { grid-template-columns: 1fr; gap: var(--space-2); height: auto; padding-block: var(--space-3); }
+  .site-header .site-nav { justify-self: start; flex-wrap: wrap; }
+  .site-nav__group { flex-wrap: wrap; }
+  .site-nav__group + .site-nav__group { margin: 0; padding: 0; border: 0; }
+
+  html[data-js] { --bar-h: 3.5rem; }
+  html[data-js] body { padding-bottom: var(--bar-h); }
+  html[data-js] .site-header {
+    position: fixed; z-index: 45; inset: auto 0 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--bg) 92%, transparent); border-top: 1px solid var(--hairline-strong);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  }
+  html[data-js] .site-header .wrap { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); height: 3.5rem; padding-block: 0; }
+  html[data-js] .wordmark__logo, html[data-js] .wordmark__icon { height: 1.4rem; }
+  html[data-js] .drawer-toggle {
+    display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; cursor: pointer;
+    color: var(--text-soft); background: none; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+    transition: color var(--speed), background var(--speed) var(--ease);
+  }
+  html[data-js] .drawer-toggle:hover, html[data-js][data-drawer-open] .drawer-toggle { color: var(--accent); }
+  html[data-js][data-drawer-open] .drawer-toggle__chevron { transform: translateY(-2px) rotate(225deg); }
+  html[data-js] .drawer-toggle:focus-visible { outline-offset: 2px; }
+
+  html[data-js] .site-header .site-nav {
+    position: absolute; left: 0; right: 0; bottom: 100%; z-index: -1;
+    display: grid; gap: var(--space-3); align-items: start; justify-self: stretch;
+    max-height: calc(100dvh - 3.5rem - var(--space-4)); overflow-y: auto;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background: var(--surface); border-top: 1px solid var(--hairline-strong);
+    opacity: 0; visibility: hidden; transform: translateY(1.5rem);
+    transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease), visibility 0s linear var(--speed);
+  }
+  html[data-js][data-drawer-open] .site-header .site-nav { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  html[data-js] .site-nav__group { display: grid; gap: 0; }
+  html[data-js] .site-nav__group::before { content: attr(data-label); padding-bottom: var(--space-1); font-size: var(--step--2); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-muted); }
+  html[data-js] .site-nav a { padding: var(--space-3) var(--space-2); font-size: var(--step-0); border-top: 1px solid var(--hairline); border-radius: 0; }
+  html[data-js] .site-nav__group + .site-nav__group { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .drawer-toggle__chevron, html[data-js] .site-header .site-nav { transition: none !important; } }
+
+
+/* ---------- Theme toggle (nav) ---------- */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-left: var(--space-2); padding: 0; cursor: pointer;
+  color: var(--text-soft); background: none; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+  transition: color var(--speed), background var(--speed) var(--ease);
+}
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.theme-toggle:focus-visible { outline-offset: 2px; }
+.theme-toggle svg { display: block; width: 1.1rem; height: 1.1rem; }
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (max-width: 50rem) {
+  html[data-js] .theme-toggle { margin: 0 0 var(--space-2); width: 100%; height: auto; padding: var(--space-3) var(--space-2); justify-content: flex-start; grid-auto-flow: column; gap: var(--space-3); border: 0; border-top: 1px solid var(--hairline); }
+  html[data-js] .theme-toggle::after { content: "Switch theme"; font-size: var(--step-0); }
+}
+
+
+/* The Feathermode marks are white artwork: darken them in the light theme */
+html:not([data-theme="dark"]) .wordmark > img { filter: invert(1) brightness(0.9); }
