@@ -53,7 +53,7 @@ AGENTS.md                   notes for AI agents / new contributors
   `prefers-reduced-motion`. A small inline script in every page's `<head>` sets it *before first paint*, and
   floating islands start as `data-dock="away"`, so islands never flash on load. If you add a page, copy that
   script and the `data-dock="away"` default.
-- **Look.** Warm near-black ground, warm cream text, one **sky-blue** accent (`--sky-400`), Cormorant Garamond /
+- **Look.** The Feathermode palette: parchment light and dark themes (a theme button in the nav; it follows the system setting until you choose), blue accent by default, Cormorant Garamond /
   Inter / Newsreader from Google Fonts, hairline borders instead of shadows, and **notched corners** (concave
   quarter-circle bites made with a CSS mask; see "Notched corners" in `css/style.css`).
 

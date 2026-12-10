@@ -1,5 +1,10 @@
 # History
 
+## App page on the shared header; Nimbus Nectar on the Feathermode theme (10 Dec 2026)
+
+- `/app/` now uses the same header as the other pages (logo, Platforms and Writing groups, theme button, phone drawer), shared as `css/header.css`. Its page anchors moved to a sticky **On this page** sub nav under the header with the section in view highlighted. The page's own header, nav and theme button code were removed; its spacing variables were renamed `--sp-*` so they no longer clash with the tokens.
+- `nimbusnectar/` took the new palette (`css/tokens.css` copied from the design system), a light/dark theme button in its nav island, and the same logo inversion for the light theme. Its old sky/night pigments and the dark-only rule are gone. It is on another origin, so its theme choice is stored separately from feathermode.com's.
+
 ## One palette: parchment, light and dark (10 Dec 2026)
 
 - The author set the new palette (see `design.md`): parchment light `#EDEADE` and dark `#1C1917` with surface, hairline, field and on-accent roles; eight accents (blue default); three status colours.

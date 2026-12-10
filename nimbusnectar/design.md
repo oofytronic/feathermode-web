@@ -32,7 +32,6 @@ Raised along the way, not yet scheduled:
   written only from what is known about the site's themes.
 - [ ] Add an `/articles/` index page. Article URLs are folders, so `/articles/` itself currently has nothing.
 - [ ] Create the `experimental` branch when it is wanted (see Workflow).
-- [ ] Consider a light theme. The site is dark only.
 
 ## Purpose and voice
 
@@ -58,9 +57,11 @@ Raised along the way, not yet scheduled:
 
 All values live in `css/tokens.css`.
 
-- **Colour.** Warm near-black ground, warm cream text, and a single **sky-blue** accent used sparingly: labels, the
-  active item, hover. Pigments are `--night-950..700`, `--cream-100/300`, `--stone-500`, `--sky-400/600`;
-  roles (`--bg`, `--surface`, `--text`, `--accent`, `--hairline`, …) are built from them.
+- **Colour.** The Feathermode palette (see `../design.md` and the design-system page): parchment light `#EDEADE` and
+  dark `#1C1917`, one accent (blue by default), used sparingly: labels, the active item, hover. `css/tokens.css` is a
+  copy of the design system's tokens; roles are `--bg`, `--surface`, `--text`, `--text-muted`, `--accent`, `--hairline`,
+  `--field`, `--on-accent`. Theme is `html[data-theme]`, set before first paint by an inline script and switched by
+  `js/theme.js` (key `feathermode:theme`, per origin).
 - **Type.** Cormorant Garamond for display (headlines, wordmark), Inter for interface and metadata, Newsreader
   for long-form reading. A seven-step scale (`--step--2` to `--step-4`).
 - **Space.** A seven-step scale (`--space-1` to `--space-7`) and a generous `--section-space` between sections.
@@ -150,8 +151,7 @@ name.
 
 - The parent is quiet and institutional; each product has its own domain and its own look.
 - Shared across the family: this design system's grammar (spacing, hairlines, islands, zones, accessibility).
-  Free per brand: accent colours, typeface, corner shape. Nimbus Nectar is sky blue, serif, notched; Feathermode is
-  cyan/violet, Urbanist, slightly rounded.
+  Free per brand: accent colours, typeface, corner shape. Nimbus Nectar is now on the Feathermode palette and type (notched corners remain its own).
 - The dropdown sits top centre, and top right on phones (the nav is a bottom pill there, so the corner is free).
 - The family island's member list is **hand-maintained markup in each site**. A shared brand registry was
   deliberately skipped for now.
