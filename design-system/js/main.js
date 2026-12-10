@@ -199,32 +199,21 @@ const initTokens = () =>
     if (out) out.textContent = readToken(el.dataset.token);
   });
 
-// ---------- Design system: spectrum palette preview ----------
-// Optional: html[data-palette="spectrum"] swaps --accent for one of the --spec-* hues. Stored per browser; nothing is sent anywhere.
-const HUES = ["sky", "blue", "violet", "magenta", "rose", "red", "orange", "amber", "lime", "green", "teal", "cyan"];
-const readPref = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
-const writePref = (key, value) => { try { localStorage.setItem(key, value); } catch { /* storage unavailable */ } };
-const initPalette = () => {
-  const choices = $$("[data-palette-choice]");
-  if (!choices.length) return;
-  const hues = $$("[data-hue]");
-  const extras = $$(".spectrum-only");
-  const paint = () => {
-    const spectrum = root.dataset.palette === "spectrum";
-    choices.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.paletteChoice === (spectrum ? "spectrum" : "current"))));
-    hues.forEach((b) => b.setAttribute("aria-pressed", String(spectrum && b.dataset.hue === root.dataset.accent)));
-    extras.forEach((el) => { el.hidden = !spectrum; });
-    initTokens();
-  };
-  const setPalette = (name) => {
-    if (name === "spectrum") { root.dataset.palette = "spectrum"; root.dataset.accent = HUES.includes(root.dataset.accent) ? root.dataset.accent : "sky"; }
-    else { delete root.dataset.palette; delete root.dataset.accent; }
-    writePref("feathermode:palette", name);
+// ---------- Design system: accent picker ----------
+// Blue is the default. The chosen accent is stored in this browser only and applies to every Feathermode page.
+const ACCENTS = ["blue", "teal", "green", "yellow", "orange", "red", "pink", "purple"];
+const initAccent = () => {
+  const chips = $$("[data-accent]");
+  if (!chips.length) return;
+  const current = () => (ACCENTS.includes(root.dataset.accent) ? root.dataset.accent : "blue");
+  const paint = () => { chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.accent === current()))); initTokens(); };
+  chips.forEach(on("click", (e) => {
+    root.dataset.accent = e.currentTarget.dataset.accent;
+    try { localStorage.setItem("feathermode:accent", root.dataset.accent); } catch { /* storage unavailable */ }
     paint();
-  };
-  choices.forEach(on("click", (e) => setPalette(e.currentTarget.dataset.paletteChoice)));
-  hues.forEach(on("click", (e) => { root.dataset.accent = e.currentTarget.dataset.hue; writePref("feathermode:accent", root.dataset.accent); paint(); }));
+  }));
   paint();
 };
 
-[initFilters, initProgress, initMotion, initTokens, initFamily, initPalette].forEach((init) => init());
+window.addEventListener("feathermode:theme", () => initTokens());
+[initFilters, initProgress, initMotion, initTokens, initFamily, initAccent].forEach((init) => init());

@@ -3,7 +3,7 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: dark; scroll-behavior: smooth; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0; min-height: 100vh;
   font-family: var(--font-ui); font-size: var(--step-0); line-height: 1.6;
@@ -14,7 +14,7 @@ img, svg { max-width: 100%; display: block; }
 a { color: inherit; text-decoration-color: var(--hairline-strong); text-underline-offset: 0.25em; }
 a:hover { text-decoration-color: var(--accent); }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-::selection { background: var(--accent-deep); color: var(--cream-100); }
+::selection { background: var(--accent); color: var(--on-accent); }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
 h1:focus, h2:focus { outline: none; }
@@ -22,11 +22,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .wrap { width: min(100% - 2 * var(--space-4), var(--wrap)); margin-inline: auto; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip-link { position: absolute; left: var(--space-3); top: -4rem; background: var(--accent); color: var(--night-950); padding: var(--space-2) var(--space-3); z-index: 60; }
+.skip-link { position: absolute; left: var(--space-3); top: -4rem; background: var(--accent); color: var(--on-accent); padding: var(--space-2) var(--space-3); z-index: 60; }
 .skip-link:focus { top: var(--space-3); }
 .eyebrow { font-size: var(--step--2); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent); }
-.gradient-text { background: linear-gradient(135deg, var(--accent-deep), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-@media (forced-colors: active) { .gradient-text { background: none; -webkit-text-fill-color: currentColor; color: CanvasText; } }
+.gradient-text { color: var(--accent); }
 
 /* ---------- Corners: slightly rounded; the border colour is --edge so states change one property ---------- */
 @property --edge { syntax: "<color>"; inherits: true; initial-value: transparent; }
@@ -39,8 +38,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--text); transition: background var(--speed) var(--ease), color var(--speed), filter var(--speed);
 }
 .button:hover { color: var(--accent); }
-.button--primary { background: var(--accent); color: var(--night-950); --edge: transparent; }
-.button--primary:hover { color: var(--night-950); filter: brightness(1.1); }
+.button--primary { background: var(--accent); color: var(--on-accent); --edge: transparent; }
+.button--primary:hover { color: var(--on-accent); filter: brightness(1.12); }
 .button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
 
 /* ---------- Header: logo (left), nav (right) ---------- */
@@ -69,7 +68,7 @@ html[data-scene]:not([data-scene="home"]) .wordmark__icon { opacity: 1; }
   font-size: 0.82rem; letter-spacing: 0.03em; text-decoration: none; color: var(--text-soft);
   border-radius: var(--radius); transition: color var(--speed), background var(--speed) var(--ease);
 }
-.site-nav a:hover, .site-nav a:focus-visible { color: var(--text); background: color-mix(in srgb, var(--cream-100) 8%, transparent); }
+.site-nav a:hover, .site-nav a:focus-visible { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
 .site-nav a[aria-current] { color: var(--accent); }
 .site-nav a:focus-visible { outline-offset: -2px; }
 
@@ -143,10 +142,10 @@ html[data-scene]:not([data-scene="home"]) .wordmark__icon { opacity: 1; }
 @media (hover: none) { .hint--hover { display: none; } .hint--touch { display: inline; } }
 
 .status { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-soft); }
-.status::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--stone-500); }
+.status::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--text-muted); }
 .status[data-status="exploration"] { color: var(--accent); }
 .status[data-status="exploration"]::before { background: var(--accent); }
-.status[data-status="in-development"]::before { background: var(--cream-300); }
+.status[data-status="in-development"]::before { background: var(--warning); }
 
 html:not([data-scenes]) .scene { border-top: 1px solid var(--hairline); padding-block: var(--space-7); }
 
@@ -155,11 +154,9 @@ html[data-scenes] .scenes { display: grid; position: relative; min-height: 0; }
 html[data-scenes] .scene { grid-area: 1 / 1; min-height: 0; padding-block: var(--space-3); overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease), visibility 0s linear var(--speed); }
 html[data-scenes] .scene.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
-/* Each scene has its own glow behind it. Current palette: one sky glow, the same everywhere. Spectrum: each scene gets its own hue. */
-@property --g1 { syntax: "<color>"; inherits: true; initial-value: #6fb3f2; }
-@property --g2 { syntax: "<color>"; inherits: true; initial-value: #2f6fa8; }
+/* One accent glow behind every scene (its position moves per scene) */
 @property --gx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
-html { --g1: var(--accent); --g2: var(--accent-deep); --gx: 50%; }
+html { --gx: 50%; }
 html[data-scene="app"] { --gx: 20%; }
 html[data-scene="network"] { --gx: 40%; }
 html[data-scene="gondola"] { --gx: 80%; }
@@ -168,11 +165,11 @@ html[data-scene="updates"] { --gx: 65%; }
 html[data-scenes] { background: var(--bg); overflow: hidden; overscroll-behavior: none; }
 html[data-scenes] body {
   background:
-    radial-gradient(55% 60% at var(--gx) -5%, color-mix(in srgb, var(--g1) 30%, transparent), transparent 72%),
-    radial-gradient(45% 45% at calc(100% - var(--gx)) 105%, color-mix(in srgb, var(--g2) 30%, transparent), transparent 70%),
+    radial-gradient(55% 60% at var(--gx) -5%, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent 72%),
+    radial-gradient(45% 45% at calc(100% - var(--gx)) 105%, color-mix(in srgb, var(--accent) calc(var(--glow) * 0.7), transparent), transparent 70%),
     var(--bg);
 }
-html[data-scenes] { transition: --g1 600ms var(--ease), --g2 600ms var(--ease), --gx 600ms var(--ease); }
+html[data-scenes] { transition: --gx 600ms var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   html[data-scenes], html[data-scenes] .scene, .wordmark > img { transition: none; }
 }
@@ -237,47 +234,23 @@ html[data-scenes] { transition: --g1 600ms var(--ease), --g2 600ms var(--ease), 
   .scene:not(.scene--home) .scene__cta:has(.button) { display: none; }
 }
 
-/* ---------- Palette switch (nav) ---------- */
-.palette-switch {
-  display: inline-flex; align-items: center; gap: var(--space-2); margin-left: var(--space-2);
-  font: inherit; font-size: 0.82rem; letter-spacing: 0.03em; color: var(--text-soft); background: none;
-  border: 1px solid var(--hairline-strong); border-radius: var(--radius); padding: var(--space-2) 0.75rem; cursor: pointer; white-space: nowrap;
-  transition: color var(--speed), background var(--speed) var(--ease), border-color var(--speed);
+/* ---------- Theme toggle (nav) ---------- */
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-left: var(--space-2); padding: 0; cursor: pointer;
+  color: var(--text-soft); background: none; border: 1px solid var(--hairline-strong); border-radius: var(--radius);
+  transition: color var(--speed), background var(--speed) var(--ease);
 }
-.palette-switch[hidden] { display: none; }
-.palette-switch:hover { color: var(--text); background: color-mix(in srgb, var(--cream-100) 8%, transparent); }
-.palette-switch:focus-visible { outline-offset: 2px; }
-.palette-switch__dots { display: inline-flex; gap: 2px; }
-.palette-switch__dots i { width: 0.45rem; height: 0.7rem; background: var(--accent); }
-.palette-switch[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(1) { background: var(--spec-rose-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(2) { background: var(--spec-amber-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(3) { background: var(--spec-green-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(4) { background: var(--spec-sky-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(5) { background: var(--spec-violet-400); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
+.theme-toggle:focus-visible { outline-offset: 2px; }
+.theme-toggle svg { display: block; width: 1.1rem; height: 1.1rem; }
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 @media (max-width: 50rem) {
-  html[data-js] .palette-switch { margin: 0; padding: var(--space-3) var(--space-2); font-size: var(--step-0); width: 100%; justify-content: flex-start; border: 0; border-top: 1px solid var(--hairline); }
+  html[data-js] .theme-toggle { margin: 0 0 var(--space-2); width: 100%; height: auto; padding: var(--space-3) var(--space-2); justify-content: flex-start; grid-auto-flow: column; gap: var(--space-3); border: 0; border-top: 1px solid var(--hairline); }
+  html[data-js] .theme-toggle::after { content: "Switch theme"; font-size: var(--step-0); }
 }
 
-/* Accent hue picked on the design-system page */
-html[data-palette="spectrum"][data-accent="sky"] { --accent: var(--spec-sky-400); --accent-deep: var(--spec-sky-600); }
-html[data-palette="spectrum"][data-accent="blue"] { --accent: var(--spec-blue-400); --accent-deep: var(--spec-blue-600); }
-html[data-palette="spectrum"][data-accent="violet"] { --accent: var(--spec-violet-400); --accent-deep: var(--spec-violet-600); }
-html[data-palette="spectrum"][data-accent="magenta"] { --accent: var(--spec-magenta-400); --accent-deep: var(--spec-magenta-600); }
-html[data-palette="spectrum"][data-accent="rose"] { --accent: var(--spec-rose-400); --accent-deep: var(--spec-rose-600); }
-html[data-palette="spectrum"][data-accent="red"] { --accent: var(--spec-red-400); --accent-deep: var(--spec-red-600); }
-html[data-palette="spectrum"][data-accent="orange"] { --accent: var(--spec-orange-400); --accent-deep: var(--spec-orange-600); }
-html[data-palette="spectrum"][data-accent="amber"] { --accent: var(--spec-amber-400); --accent-deep: var(--spec-amber-600); }
-html[data-palette="spectrum"][data-accent="lime"] { --accent: var(--spec-lime-400); --accent-deep: var(--spec-lime-600); }
-html[data-palette="spectrum"][data-accent="green"] { --accent: var(--spec-green-400); --accent-deep: var(--spec-green-600); }
-html[data-palette="spectrum"][data-accent="teal"] { --accent: var(--spec-teal-400); --accent-deep: var(--spec-teal-600); }
-html[data-palette="spectrum"][data-accent="cyan"] { --accent: var(--spec-cyan-400); --accent-deep: var(--spec-cyan-600); }
-
-/* Spectrum: every scene takes its own hue (on the one-screen home); other pages use the chosen accent (sky unless picked on the design-system page). */
-html[data-palette="spectrum"][data-scene="home"] { --accent: var(--spec-sky-400); --accent-deep: var(--spec-sky-600); }
-html[data-palette="spectrum"][data-scene="app"] { --accent: var(--spec-green-400); --accent-deep: var(--spec-green-600); }
-html[data-palette="spectrum"][data-scene="network"] { --accent: var(--spec-orange-400); --accent-deep: var(--spec-orange-600); }
-html[data-palette="spectrum"][data-scene="gondola"] { --accent: var(--spec-violet-400); --accent-deep: var(--spec-violet-600); }
-html[data-palette="spectrum"][data-scene="nimbus-nectar"] { --accent: var(--spec-magenta-400); --accent-deep: var(--spec-magenta-600); }
-html[data-palette="spectrum"][data-scene="updates"] { --accent: var(--spec-teal-400); --accent-deep: var(--spec-teal-600); }
-html[data-palette="spectrum"] .status[data-status="in-development"]::before { background: var(--spec-amber-400); }
+/* The Feathermode marks are white artwork: darken them in the light theme */
+html:not([data-theme="dark"]) .wordmark > img { filter: invert(1) brightness(0.9); }

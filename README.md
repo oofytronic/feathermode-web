@@ -21,7 +21,7 @@ scene returns. Click and you go to that item's site or page. Items with no site 
 On touch screens the first tap shows the scene (no hover exists). The logo shrinks to just the mark (no box) while
 another scene is showing.
 
-Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. Every page has a **Spectrum palette** switch in the nav (`js/palette.js`). `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, plus a **Spectrum palette preview** (a toggle that recolours the page with twelve hues of matched lightness and chroma; the choice is stored in this browser only).
+Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. Every page has a light/dark theme button (`js/theme.js`). `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, with the palette, accent picker and status colours.
 
 ## Quick start
 
@@ -49,7 +49,7 @@ css/style.css         all styles, in sections: base, header, nav/drawer, scenes,
 js/main.js            scene switching, the phone drawer, keep-at-top, footer year
 assets/               logo lockup, icon, transparent theme-aware favicon.svg, social preview image
 favicon.ico           transparent favicon fallback (16/32/48)
-fonts/                Urbanist, self-hosted (variable files)
+fonts/                Urbanist files left from the earlier look (unused)
 design.md             structure, the family table, look, content notes, to-do list
 HISTORY.md            what changed and when
 AGENTS.md             notes for AI agents / new contributors
@@ -73,9 +73,10 @@ AGENTS.md             notes for AI agents / new contributors
 
 ## The look
 
-Original motuALIS brand colours (violet `#7B0FFF`, blue `#177EFE`, cyan `#00DEFF`, light `#F9FBFF`, dark `#333F54`)
-on deep slate; cyan is the accent and violet appears only in the gradient. Urbanist type. Slightly rounded corners.
-The logo is the feather-wing mark from the previous site with "Feathermode" outlined from Crimson Pro.
+The Feathermode design system: one parchment palette in a light and a dark theme (a theme button on every page; it
+follows the system setting until you choose), one accent (blue by default), Cormorant Garamond, Inter and Newsreader,
+square corners. See `design.md` for the values. The logo is the feather-wing mark from the previous site with
+"Feathermode" outlined from Crimson Pro.
 
 ## Common tasks
 

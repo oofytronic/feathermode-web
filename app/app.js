@@ -1,35 +1,8 @@
 // ============================================================
-// Feathermode App page — theme toggle and waitlist form
+// Feathermode App page: waitlist form
 // ============================================================
 
-const STORAGE_KEY = 'fm-app-theme';
-const root = document.documentElement;
-const toggle = document.getElementById('themeToggle');
-const media = window.matchMedia('(prefers-color-scheme: dark)');
-
-function applyTheme(palette) {
-  root.setAttribute('data-theme', palette);
-  toggle.setAttribute(
-    'aria-label',
-    palette === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
-  );
-}
-
-// Respect the palette set by the inline head script; keep it in sync.
-applyTheme(root.getAttribute('data-theme') || 'light');
-
-toggle.addEventListener('click', () => {
-  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-  applyTheme(next);
-  localStorage.setItem(STORAGE_KEY, next);
-});
-
-// Follow system theme changes unless the visitor has chosen one explicitly.
-media.addEventListener('change', e => {
-  if (!localStorage.getItem(STORAGE_KEY)) {
-    applyTheme(e.matches ? 'dark' : 'light');
-  }
-});
+// Light/dark is handled site-wide by ../js/theme.js.
 
 // ---- Signup form ----
 const form = document.getElementById('signup');

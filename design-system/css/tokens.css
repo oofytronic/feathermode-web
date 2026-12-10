@@ -1,27 +1,26 @@
-/* Design tokens — every colour, size and space lives here. */
+/* Feathermode design tokens: one palette, a parchment look in light and dark. Copy of design-system/css/tokens.css (the source of truth); keep the two in step. */
 :root {
-  /* Palette */
-  --night-950: #0b0a09;
-  --night-900: #111010;
-  --night-800: #181614;
-  --night-700: #221f1b;
-  --cream-100: #f1ebdd;
-  --cream-300: #cfc7b4;
-  --stone-500: #8f8878;
-  --sky-400: #6fb3f2;
-  --sky-600: #2f6fa8;
+  /* Base roles: light theme (the default) */
+  --bg: #EDEADE;
+  --text: #1C1917;
+  --text-muted: #6B6560;
+  --surface: #E4E0D2;
+  --hairline: #D0CBBC;
+  --field: #F7F5EE;
+  --on-accent: #EDEADE;
+  --accent: #16446F; /* blue, the default accent */
 
-  /* Semantic roles */
-  --bg: var(--night-950);
-  --surface: var(--night-900);
-  --surface-hover: var(--night-800);
-  --text: var(--cream-100);
-  --text-soft: var(--cream-300);
-  --text-muted: var(--stone-500);
-  --accent: var(--sky-400);
-  --accent-deep: var(--sky-600);
-  --hairline: color-mix(in srgb, var(--cream-100) 12%, transparent);
-  --hairline-strong: color-mix(in srgb, var(--cream-100) 24%, transparent);
+  /* Status colours, the same in both themes */
+  --success: #2E8C60;
+  --warning: #B07A30;
+  --danger: #B84E3E;
+
+  /* Derived */
+  --text-soft: color-mix(in srgb, var(--text) 78%, var(--bg));
+  --surface-hover: color-mix(in srgb, var(--surface) 90%, var(--text));
+  --hairline-strong: color-mix(in srgb, var(--hairline) 70%, var(--text));
+  --glow: 16%; /* strength of the accent glow behind home scenes */
+  color-scheme: light;
 
   /* Type */
   --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
@@ -64,26 +63,41 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --speed: 240ms;
 
-  /* Spectrum candidates: twelve hues sharing the lightness and chroma of sky (OKLCH L .75 / C .115 for -400, L .53 / C .11 for -600). Inactive until html[data-palette="spectrum"]. */
-  --spec-sky-400: #6fb3f2; --spec-sky-600: #2f6fa8;
-  --spec-blue-400: #9ca5f5; --spec-blue-600: #5d63aa;
-  --spec-violet-400: #c199e5; --spec-violet-600: #7d589c;
-  --spec-magenta-400: #dc90c6; --spec-magenta-600: #935081;
-  --spec-rose-400: #eb8d9f; --spec-rose-600: #a04d5f;
-  --spec-red-400: #eb9377; --spec-red-600: #a05139;
-  --spec-orange-400: #dd9f58; --spec-orange-600: #945d0e;
-  --spec-amber-400: #c0ae51; --spec-amber-600: #796901;
-  --spec-lime-400: #98bb6a; --spec-lime-600: #547224;
-  --spec-green-400: #68c391; --spec-green-600: #16784c;
-  --spec-teal-400: #3cc4ba; --spec-teal-600: #05756f;
-  --spec-cyan-400: #43bedd; --spec-cyan-600: #047389;
 }
 
-/* Spectrum palette also brings back the Feathermode site's original neutrals (slate dark, cool light). Same element as :root, so every role above follows. */
-html[data-palette="spectrum"] {
-  --night-950: #0c1018; --night-900: #121723; --night-800: #1a2130; --night-700: #252e41;
-  --cream-100: #f9fbff; --cream-300: #c9d1e0; --stone-500: #8a96ac;
+/* Dark theme: html[data-theme="dark"]. Chosen by the visitor, else the system setting (see the early script in each page's head). */
+html[data-theme="dark"] {
+  --bg: #1C1917;
+  --text: #EDEADE;
+  --text-muted: #A8A29E;
+  --surface: #262220;
+  --hairline: #3A342E;
+  --field: #141210;
+  --on-accent: #1C1917;
+  --accent: #66A5E1;
+  --glow: 30%;
+  color-scheme: dark;
 }
+
+/* Accents: the visitor picks one (design-system page); blue is the default. Dark-theme accents share one lightness and chroma
+   and differ only in hue; light-theme ones are tuned per hue for about 5:1 on the page. */
+html[data-accent="blue"] { --accent: #16446F; }
+html[data-accent="teal"] { --accent: #026A68; }
+html[data-accent="green"] { --accent: #2A6C30; }
+html[data-accent="yellow"] { --accent: #715E02; }
+html[data-accent="orange"] { --accent: #974C00; }
+html[data-accent="red"] { --accent: #AD3232; }
+html[data-accent="pink"] { --accent: #A23769; }
+html[data-accent="purple"] { --accent: #754BA0; }
+html[data-theme="dark"][data-accent="blue"] { --accent: #66A5E1; }
+html[data-theme="dark"][data-accent="teal"] { --accent: #30B5B1; }
+html[data-theme="dark"][data-accent="green"] { --accent: #72B274; }
+html[data-theme="dark"][data-accent="yellow"] { --accent: #B59F48; }
+html[data-theme="dark"][data-accent="orange"] { --accent: #D48C5A; }
+html[data-theme="dark"][data-accent="red"] { --accent: #DC847D; }
+html[data-theme="dark"][data-accent="pink"] { --accent: #D582A3; }
+html[data-theme="dark"][data-accent="purple"] { --accent: #B08ED7; }
+
 
 @media (min-width: 70rem) {
   :root { --gutter: 14rem; }

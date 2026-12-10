@@ -5,15 +5,30 @@ belong to Feathermode and say so, and each has its own presence (its own domain 
 parent's front door. It follows the **Feathermode design system** (`design-system/` here, served at `/design-system/`; the
 system began on Nimbus Nectar and was renamed and moved when it became the ecosystem's). This file records only how Feathermode uses it.
 
-### Spectrum palette (proposal, preview only)
+### Colour (one palette, light and dark)
 
-The system's colour is warm near-black, warm cream and one sky-blue accent (`--sky-400` on dark, `--sky-600` on light).
-The design-system page offers a **Spectrum** toggle that opens the accent into twelve hues (sky, blue, violet, magenta,
-rose, red, orange, amber, lime, green, teal, cyan) at 30° steps of OKLCH hue, all sharing sky's lightness and chroma
-(L .75 / C .115 for `-400`, L .53 / C .11 for `-600`, clipped to sRGB). Tokens are `--spec-<hue>-400|600`. Nothing uses
-them except the preview: `html[data-palette="spectrum"][data-accent="<hue>"]` overrides `--accent` and `--accent-deep`.
-`-600` values were nudged darker where needed so each is at least 4.6:1 on cream (sky stays at its existing 4.5:1).
-Spectrum also swaps the neutrals to the original Feathermode slate dark (`#0c1018`) and cool light (`#f9fbff`); Current keeps the warm ones. The nav switch applies it site-wide; on the one-screen home each scene takes its own hue. Decision still open: adopt the spectrum, keep sky only, or pick a subset.
+A parchment look in two themes, set in `css/tokens.css` (the design-system page documents it live):
+
+| Role | Light | Dark |
+|:--|:--|:--|
+| Page background `--bg` | `#EDEADE` | `#1C1917` |
+| Text `--text` | `#1C1917` | `#EDEADE` |
+| Muted text `--text-muted` | `#6B6560` | `#A8A29E` |
+| Surface `--surface` | `#E4E0D2` | `#262220` |
+| Hairline `--hairline` | `#D0CBBC` | `#3A342E` |
+| Field `--field` | `#F7F5EE` | `#141210` |
+| Text on accent `--on-accent` | `#EDEADE` | `#1C1917` |
+
+Accents (blue is the default; the visitor picks one): blue `#16446F`/`#66A5E1`, teal `#026A68`/`#30B5B1`,
+green `#2A6C30`/`#72B274`, yellow `#715E02`/`#B59F48`, orange `#974C00`/`#D48C5A`, red `#AD3232`/`#DC847D`,
+pink `#A23769`/`#D582A3`, purple `#754BA0`/`#B08ED7` (light/dark). Dark accents share one OKLCH lightness and chroma;
+light ones are tuned per hue for about 5:1 on the page. Status colours, same in both themes: success `#2E8C60`,
+warning `#B07A30`, danger `#B84E3E`.
+
+The theme is `html[data-theme="light"|"dark"]`, set before first paint from `localStorage` (`feathermode:theme`) or the
+system setting; the accent is `html[data-accent]` (`feathermode:accent`). Every page has the theme button (`js/theme.js`);
+the accent picker is on the design-system page until the app has a Settings screen. Components use roles only, never raw
+colours. The Feathermode logo files are white artwork, so the light theme inverts them with a CSS filter.
 
 ## Structure
 
@@ -67,10 +82,8 @@ Penna and Flight Log.
 
 ## Look
 
-- **Palette and type** are the former motuALIS brand: violet `#7B0FFF`, blue `#177EFE`, cyan `#00DEFF`,
-  light `#F9FBFF`, dark `#333F54`, on a deeper slate ground; Urbanist (self-hosted). Cyan is the accent;
-  violet appears only in the brand gradient (it is too dark to carry text).
-- **Corners** are slightly rounded (`--radius`, `--radius-lg`), unlike Nimbus Nectar.
+- **Palette and type** are the design system's: the parchment palette above, Cormorant Garamond for display, Inter for interface, Newsreader for reading.
+- **Corners** are square (`--radius: 0`), as in the design system.
 - **Logo.** `assets/feathermode_logo-light.svg` and `assets/feathermode-icon-light.svg` were built from the
   mark in the previous site (a feather-wing in a ring) with the "Feathermode" wordmark outlined from
   Crimson Pro 400. They are near-white, for dark backgrounds. `assets/favicon.svg` and

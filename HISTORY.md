@@ -1,5 +1,13 @@
 # History
 
+## One palette: parchment, light and dark (10 Dec 2026)
+
+- The author set the new palette (see `design.md`): parchment light `#EDEADE` and dark `#1C1917` with surface, hairline, field and on-accent roles; eight accents (blue default); three status colours.
+- **The spectrum toggle and the Current/Spectrum palettes are gone.** `css/tokens.css` (and the design-system copy) now define the roles for light, `html[data-theme="dark"]` and `html[data-accent]`.
+- **A light/dark theme button on every page** (`js/theme.js`, key `feathermode:theme`), defaulting to the system setting, applied before first paint. `/app/` uses it too; its own toggle logic and `fm-app-theme` key were removed. The white logo artwork is inverted in the light theme.
+- The design-system page's Color section was rewritten: base roles (live), a role table, the accent picker and light/dark grid, and status colours. The accent picker stays there until the app has a Settings screen.
+- Scene glows use the one accent; the per-scene hues went with Spectrum. Status dots use the status colours. The Nimbus Nectar blog keeps its own tokens for now.
+
 ## Neutrals follow the palette (10 Dec 2026)
 
 - **Current** palette: the design system's warm near-black and cream. **Spectrum** palette: the Feathermode site's original neutrals (slate `#0c1018` dark, `#f9fbff` light, cool greys) plus the twelve-hue accents. Done by redefining the pigments (`--night-*`, `--cream-*`, `--stone-500`) under `html[data-palette="spectrum"]` in `css/tokens.css` (and the design-system copy); `/app/` light-theme greys follow in `app.css`.

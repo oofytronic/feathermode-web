@@ -1,22 +1,22 @@
 /* ============================================================
    Feathermode App page: the Aerodash layout, now on the Feathermode design
    system (Cormorant Garamond + Inter, warm cream and near-black, square
-   corners, accent from the palette switch). Light/dark is data-theme.
+   corners, accent from the site tokens). Light/dark and the accent come from the site tokens.
    ============================================================ */
 
 :root {
-  /* Feathermode design system: warm cream and near-black, accent from ../css/tokens.css (follows the palette switch) */
-  --color-bg:       var(--cream-100);
-  --color-ink:      var(--night-950);
-  --color-ink-2:    #3d372e;
-  --color-ink-3:    #6b6556;
-  --color-accent:   var(--accent-deep);
-  --color-accent-2: color-mix(in srgb, var(--accent-deep) 15%, transparent);
-  --color-accent-3: color-mix(in srgb, var(--accent-deep) 8%, transparent);
-  --color-on-accent: var(--cream-100);
-  --color-border:   rgba(17,16,16,0.22);
-  --color-border-2: rgba(17,16,16,0.12);
-  --color-card-bg:  rgba(17,16,16,0.04);
+  /* Feathermode design system: roles come from ../css/tokens.css (light and dark, the chosen accent) */
+  --color-bg:       var(--bg);
+  --color-ink:      var(--text);
+  --color-ink-2:    var(--text-soft);
+  --color-ink-3:    var(--text-muted);
+  --color-accent:   var(--accent);
+  --color-accent-2: color-mix(in srgb, var(--accent) 16%, transparent);
+  --color-accent-3: color-mix(in srgb, var(--accent) 9%, transparent);
+  --color-on-accent: var(--on-accent);
+  --color-border:   var(--hairline-strong);
+  --color-border-2: var(--hairline);
+  --color-card-bg:  var(--surface);
 
   --font-serif: var(--font-display);
   --font-sans:  var(--font-ui);
@@ -64,19 +64,6 @@
   --touch:       44px;
 }
 
-[data-theme="dark"] {
-  --color-bg:       var(--night-950);
-  --color-ink:      var(--cream-100);
-  --color-ink-2:    var(--cream-300);
-  --color-ink-3:    var(--stone-500);
-  --color-accent:   var(--accent);
-  --color-accent-2: color-mix(in srgb, var(--accent) 18%, transparent);
-  --color-accent-3: color-mix(in srgb, var(--accent) 10%, transparent);
-  --color-on-accent: var(--night-950);
-  --color-border:   rgba(241,235,221,0.20);
-  --color-border-2: rgba(241,235,221,0.11);
-  --color-card-bg:  rgba(241,235,221,0.05);
-}
 
 /* ─── Reset / Base ───────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -608,23 +595,3 @@ section {
   .hero { animation: none; }
 }
 
-/* ─── Palette switch (same control as the rest of the site) ─── */
-.palette-switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-4); font: inherit; font-size: var(--text-sm); color: var(--color-ink-2); background: none; border: 1px solid var(--color-border); cursor: pointer; white-space: nowrap; }
-.palette-switch[hidden] { display: none; }
-.palette-switch:hover { color: var(--color-ink); background: var(--color-accent-3); }
-.palette-switch:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-.palette-switch[aria-pressed="true"] { color: var(--color-ink); border-color: var(--color-accent); }
-.palette-switch__dots { display: inline-flex; gap: 2px; }
-.palette-switch__dots i { width: 0.45rem; height: 0.7rem; background: var(--color-accent); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(1) { background: var(--spec-rose-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(2) { background: var(--spec-amber-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(3) { background: var(--spec-green-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(4) { background: var(--spec-sky-400); }
-.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(5) { background: var(--spec-violet-400); }
-@media (max-width: 40rem) { .palette-switch { padding: 0 var(--space-3); } .palette-switch__label { display: none; } }
-
-/* Spectrum palette: the Feathermode site's original cool light neutrals (dark ones follow the tokens) */
-html[data-palette="spectrum"]:not([data-theme="dark"]) {
-  --color-ink-2: #333f54; --color-ink-3: #5b677d;
-  --color-border: rgba(51,63,84,0.20); --color-border-2: rgba(51,63,84,0.11); --color-card-bg: rgba(51,63,84,0.05);
-}
