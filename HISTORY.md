@@ -1,5 +1,9 @@
 # History
 
+## Contents island no longer covers the app page (10 Dec 2026)
+
+- On `/app/` the sections now sit inside the same 80rem wrap the island zones use, with side padding of the island width plus a gap, so the "On this page" island clears the content at every width (it overlapped from about 1440px up before). Checked at 1120, 1280, 1440 and 1920px on `/app/` and Principles.
+
 ## The design system's header on every page (10 Dec 2026)
 
 - The site header is now the design system's: a **wordmark island** (top left), the **Family** dropdown (top centre) and a **nav island** (top right; bottom pill on phones) that float, stay put on scroll, box up after 48px and name the section being read. Theme button is inside the nav island. The earlier header, drawer and `css/header.css` are gone.
