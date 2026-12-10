@@ -1,5 +1,9 @@
 # History
 
+## Neutrals follow the palette (10 Dec 2026)
+
+- **Current** palette: the design system's warm near-black and cream. **Spectrum** palette: the Feathermode site's original neutrals (slate `#0c1018` dark, `#f9fbff` light, cool greys) plus the twelve-hue accents. Done by redefining the pigments (`--night-*`, `--cream-*`, `--stone-500`) under `html[data-palette="spectrum"]` in `css/tokens.css` (and the design-system copy); `/app/` light-theme greys follow in `app.css`.
+
 ## The whole site on the design system; palette switch in the nav (10 Dec 2026)
 
 - `css/tokens.css` is now a copy of the design system's tokens (warm night and cream, sky accent, Cormorant Garamond / Inter / Newsreader, square corners). Urbanist and the slate/violet/blue/cyan palette and brand gradient are gone. The home scenes, Principles and Updates use them; scene glows now follow `--accent`.

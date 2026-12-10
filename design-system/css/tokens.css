@@ -79,6 +79,12 @@
   --spec-cyan-400: #43bedd; --spec-cyan-600: #047389;
 }
 
+/* Spectrum palette also brings back the Feathermode site's original neutrals (slate dark, cool light). Same element as :root, so every role above follows. */
+html[data-palette="spectrum"] {
+  --night-950: #0c1018; --night-900: #121723; --night-800: #1a2130; --night-700: #252e41;
+  --cream-100: #f9fbff; --cream-300: #c9d1e0; --stone-500: #8a96ac;
+}
+
 @media (min-width: 70rem) {
   :root { --gutter: 14rem; }
 }
