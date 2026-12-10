@@ -1,5 +1,11 @@
 # History
 
+## The whole site on the design system; palette switch in the nav (10 Dec 2026)
+
+- `css/tokens.css` is now a copy of the design system's tokens (warm night and cream, sky accent, Cormorant Garamond / Inter / Newsreader, square corners). Urbanist and the slate/violet/blue/cyan palette and brand gradient are gone. The home scenes, Principles and Updates use them; scene glows now follow `--accent`.
+- `/app/` keeps its Aerodash layout but takes the design-system colours, fonts, square corners and no shadows; its accent follows the palette. Its light/dark attribute is now `data-theme` (was `data-palette`, which the palette switch uses).
+- **Palette switch** in the nav of every page (inside the drawer on phones): *Current* keeps sky; *Spectrum* gives each home scene its own hue (home sky, app green, network orange, Gondola violet, Nimbus Nectar magenta, updates teal) and other pages the accent picked on the design-system page. Stored per browser (`feathermode:palette`, `feathermode:accent`); `js/palette.js` plus a tiny inline head script avoid a flash.
+
 ## Feathermode design system (9 Dec 2026)
 
 - The Nimbus Nectar design-system page moved to **`design-system/`** here and was renamed **the Feathermode design system**, for the whole ecosystem. Its own `css/`, `js/` and `assets/`; header, family dropdown, nav and footer now describe Feathermode. Nimbus Nectar's copy was removed and its footers link to `https://feathermode.com/design-system/`. Motion storage key on the page is `feathermode:motion`.

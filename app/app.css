@@ -1,24 +1,25 @@
 /* ============================================================
-   Feathermode App page. The Aerodash theme (Crimson Pro + DM Sans, rounded
-   cards, blue accent) with its cream and near-black swapped for Feathermode's
-   light (#f9fbff) and slate dark (#0c1018).
+   Feathermode App page: the Aerodash layout, now on the Feathermode design
+   system (Cormorant Garamond + Inter, warm cream and near-black, square
+   corners, accent from the palette switch). Light/dark is data-theme.
    ============================================================ */
 
 :root {
-  --color-bg:       #f9fbff; /* Feathermode light */
-  --color-ink:      #0c1018; /* Feathermode slate-950 */
-  --color-ink-2:    #333f54; /* Feathermode brand dark */
-  --color-ink-3:    #5b677d;
-  --color-accent:   #16446F;
-  --color-accent-2: rgba(22,68,111,0.15);
-  --color-accent-3: rgba(22,68,111,0.08);
-  --color-on-accent: #fff;
-  --color-border:   rgba(51,63,84,0.20);
-  --color-border-2: rgba(51,63,84,0.11);
-  --color-card-bg:  rgba(51,63,84,0.05);
+  /* Feathermode design system: warm cream and near-black, accent from ../css/tokens.css (follows the palette switch) */
+  --color-bg:       var(--cream-100);
+  --color-ink:      var(--night-950);
+  --color-ink-2:    #3d372e;
+  --color-ink-3:    #6b6556;
+  --color-accent:   var(--accent-deep);
+  --color-accent-2: color-mix(in srgb, var(--accent-deep) 15%, transparent);
+  --color-accent-3: color-mix(in srgb, var(--accent-deep) 8%, transparent);
+  --color-on-accent: var(--cream-100);
+  --color-border:   rgba(17,16,16,0.22);
+  --color-border-2: rgba(17,16,16,0.12);
+  --color-card-bg:  rgba(17,16,16,0.04);
 
-  --font-serif: 'Crimson Pro', Georgia, serif;
-  --font-sans:  'DM Sans', system-ui, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans:  var(--font-ui);
 
   --text-xxs:  0.68rem;
   --text-xs:   0.75rem;
@@ -41,14 +42,14 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  --radius-sm:   8px;
-  --radius-md:   14px;
-  --radius-lg:   20px;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
   --radius-full: 999px;
 
-  --shadow-sm: 0 2px 8px rgba(12,16,24,0.08);
-  --shadow-md: 0 8px 32px rgba(12,16,24,0.12);
-  --shadow-lg: 0 12px 48px rgba(12,16,24,0.18);
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
 
   --ease-out:    cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -63,18 +64,18 @@
   --touch:       44px;
 }
 
-[data-palette="parchment-dark"] {
-  --color-bg:       #0c1018;
-  --color-ink:      #f9fbff;
-  --color-ink-2:    #c9d1e0;
-  --color-ink-3:    #8a96ac;
-  --color-accent:   #66A5E1;
-  --color-accent-2: rgba(102,165,225,0.18);
-  --color-accent-3: rgba(102,165,225,0.10);
-  --color-on-accent: #16233A;
-  --color-border:   rgba(201,209,224,0.18);
-  --color-border-2: rgba(201,209,224,0.10);
-  --color-card-bg:  rgba(249,251,255,0.05);
+[data-theme="dark"] {
+  --color-bg:       var(--night-950);
+  --color-ink:      var(--cream-100);
+  --color-ink-2:    var(--cream-300);
+  --color-ink-3:    var(--stone-500);
+  --color-accent:   var(--accent);
+  --color-accent-2: color-mix(in srgb, var(--accent) 18%, transparent);
+  --color-accent-3: color-mix(in srgb, var(--accent) 10%, transparent);
+  --color-on-accent: var(--night-950);
+  --color-border:   rgba(241,235,221,0.20);
+  --color-border-2: rgba(241,235,221,0.11);
+  --color-card-bg:  rgba(241,235,221,0.05);
 }
 
 /* ─── Reset / Base ───────────────────────────────────────────── */
@@ -197,8 +198,8 @@ ul { list-style: none; }
 }
 
 .theme-toggle .icon-moon { display: none; }
-[data-palette="parchment-dark"] .theme-toggle .icon-sun { display: none; }
-[data-palette="parchment-dark"] .theme-toggle .icon-moon { display: flex; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: flex; }
 
 /* ─── Layout helpers ─────────────────────────────────────────── */
 main {
@@ -220,7 +221,7 @@ section {
 
 .section-title {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   font-size: var(--text-2xl);
   color: var(--color-ink);
   line-height: 1.2;
@@ -254,7 +255,7 @@ section {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(2.75rem, 8vw, var(--text-hero));
   line-height: 1.05;
   letter-spacing: -0.01em;
@@ -606,3 +607,18 @@ section {
   html { scroll-behavior: auto; }
   .hero { animation: none; }
 }
+
+/* ─── Palette switch (same control as the rest of the site) ─── */
+.palette-switch { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-4); font: inherit; font-size: var(--text-sm); color: var(--color-ink-2); background: none; border: 1px solid var(--color-border); cursor: pointer; white-space: nowrap; }
+.palette-switch[hidden] { display: none; }
+.palette-switch:hover { color: var(--color-ink); background: var(--color-accent-3); }
+.palette-switch:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.palette-switch[aria-pressed="true"] { color: var(--color-ink); border-color: var(--color-accent); }
+.palette-switch__dots { display: inline-flex; gap: 2px; }
+.palette-switch__dots i { width: 0.45rem; height: 0.7rem; background: var(--color-accent); }
+.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(1) { background: var(--spec-rose-400); }
+.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(2) { background: var(--spec-amber-400); }
+.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(3) { background: var(--spec-green-400); }
+.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(4) { background: var(--spec-sky-400); }
+.palette-switch[aria-pressed="true"] .palette-switch__dots i:nth-child(5) { background: var(--spec-violet-400); }
+@media (max-width: 40rem) { .palette-switch { padding: 0 var(--space-3); } .palette-switch__label { display: none; } }

@@ -8,18 +8,18 @@ const toggle = document.getElementById('themeToggle');
 const media = window.matchMedia('(prefers-color-scheme: dark)');
 
 function applyTheme(palette) {
-  root.setAttribute('data-palette', palette);
+  root.setAttribute('data-theme', palette);
   toggle.setAttribute(
     'aria-label',
-    palette === 'parchment-dark' ? 'Switch to light theme' : 'Switch to dark theme'
+    palette === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
   );
 }
 
 // Respect the palette set by the inline head script; keep it in sync.
-applyTheme(root.getAttribute('data-palette') || 'parchment-light');
+applyTheme(root.getAttribute('data-theme') || 'light');
 
 toggle.addEventListener('click', () => {
-  const next = root.getAttribute('data-palette') === 'parchment-dark' ? 'parchment-light' : 'parchment-dark';
+  const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
   applyTheme(next);
   localStorage.setItem(STORAGE_KEY, next);
 });
@@ -27,7 +27,7 @@ toggle.addEventListener('click', () => {
 // Follow system theme changes unless the visitor has chosen one explicitly.
 media.addEventListener('change', e => {
   if (!localStorage.getItem(STORAGE_KEY)) {
-    applyTheme(e.matches ? 'parchment-dark' : 'parchment-light');
+    applyTheme(e.matches ? 'dark' : 'light');
   }
 });
 

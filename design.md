@@ -13,7 +13,7 @@ rose, red, orange, amber, lime, green, teal, cyan) at 30° steps of OKLCH hue, a
 (L .75 / C .115 for `-400`, L .53 / C .11 for `-600`, clipped to sRGB). Tokens are `--spec-<hue>-400|600`. Nothing uses
 them except the preview: `html[data-palette="spectrum"][data-accent="<hue>"]` overrides `--accent` and `--accent-deep`.
 `-600` values were nudged darker where needed so each is at least 4.6:1 on cream (sky stays at its existing 4.5:1).
-Decision still open: adopt the spectrum, keep sky only, or pick a subset.
+The nav switch applies it site-wide; on the one-screen home each scene takes its own hue. Decision still open: adopt the spectrum, keep sky only, or pick a subset.
 
 ## Structure
 

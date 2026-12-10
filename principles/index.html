@@ -7,7 +7,7 @@
   <meta name="author" content="Feathermode">
   <meta name="description" content="Feathermode is designing, developing and researching ways to make technology, the World Wide Web, and humanity's stories more accessible and without boundaries.">
   <meta name="keywords" content="digital freedom, peer-to-peer, local-first, decentralized, end-to-end encryption, web technologies">
-  <meta name="theme-color" content="#0c1018">
+  <meta name="theme-color" content="#0b0a09">
   <link rel="canonical" href="https://feathermode.com/principles/">
   <meta property="og:title" content="Freedom-Focused Storytelling Technologies">
   <meta property="og:type" content="website">
@@ -19,7 +19,9 @@
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
   <link rel="stylesheet" href="../css/style.css">
   <script>document.documentElement.setAttribute('data-js','')</script>
+  <script>try{if(localStorage.getItem("feathermode:palette")==="spectrum"){var d=document.documentElement;d.dataset.palette="spectrum";d.dataset.accent=localStorage.getItem("feathermode:accent")||"sky"}}catch(e){}</script>
   <script src="../js/main.js" defer></script>
+  <script src="../js/palette.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -40,6 +42,7 @@
         <li><a href="https://nimbusnectar.feathermode.com" data-scene="nimbus-nectar" target="_blank" rel="noopener">Nimbus Nectar<span class="visually-hidden"> (opens another site)</span></a></li>
         <li><a href="../updates/" data-scene="updates">Feathermode Updates</a></li>
       </ul>
+      <button type="button" class="palette-switch" data-palette-switch aria-pressed="false" hidden><span class="palette-switch__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Spectrum palette</button>
     </nav>
   </div>
 </header>
