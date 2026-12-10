@@ -21,7 +21,7 @@ scene returns. Click and you go to that item's site or page. Items with no site 
 On touch screens the first tap shows the scene (no hover exists). The logo shrinks to just the mark (no box) while
 another scene is showing.
 
-Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. Every page has a light/dark theme button (`js/theme.js`). `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, with the palette, accent picker and status colours.
+Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. Every page has the design system's floating header (wordmark, Family dropdown, nav island) and a light/dark theme button (`js/theme.js`); `css/system.css` and `js/system.js` are copies of the design system's files. `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, with the palette, accent picker and status colours.
 
 ## Quick start
 

@@ -1,45 +1,29 @@
 @import url("tokens.css");
-@import url("header.css");
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap");
+@import url("system.css"); /* the design system: islands, header, footer, doc pages (copy of design-system/css/style.css) */
 
-/* ---------- Base ---------- */
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; min-height: 100vh;
-  font-family: var(--font-ui); font-size: var(--step-0); line-height: 1.6;
-  color: var(--text); background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
-img, svg { max-width: 100%; display: block; }
-a { color: inherit; text-decoration-color: var(--hairline-strong); text-underline-offset: 0.25em; }
-a:hover { text-decoration-color: var(--accent); }
-:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-::selection { background: var(--accent); color: var(--on-accent); }
-h1, h2, h3, p { margin: 0; }
-h1, h2, h3 { text-wrap: balance; font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
+/* Feathermode site: the one-screen home page ("scenes") and a few extras on top of the design system. */
 h1:focus, h2:focus { outline: none; }
-ul { margin: 0; padding: 0; list-style: none; }
-
-.eyebrow { font-size: var(--step--2); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent); }
 .gradient-text { color: var(--accent); }
 
-/* ---------- Corners: slightly rounded; the border colour is --edge so states change one property ---------- */
-@property --edge { syntax: "<color>"; inherits: true; initial-value: transparent; }
-.framed, .button { position: relative; border: 1px solid var(--edge); --edge: var(--hairline-strong); border-radius: var(--radius); }
-
 /* ---------- Buttons ---------- */
+.framed, .button { position: relative; border: 1px solid var(--hairline-strong); }
 .button {
   display: inline-block; padding: var(--space-3) var(--space-5);
-  font-weight: 600; font-size: var(--step--1); letter-spacing: 0.06em; text-decoration: none;
+  font-weight: 500; font-size: var(--step--1); letter-spacing: 0.06em; text-decoration: none;
   color: var(--text); transition: background var(--speed) var(--ease), color var(--speed), filter var(--speed);
 }
-.button:hover { color: var(--accent); }
-.button--primary { background: var(--accent); color: var(--on-accent); --edge: transparent; }
-.button--primary:hover { color: var(--on-accent); filter: brightness(1.12); }
+.button:hover { color: var(--accent); border-color: var(--accent); }
+.button--primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.button--primary:hover { color: var(--on-accent); border-color: transparent; filter: brightness(1.12); }
 .button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
 
-@media (max-width: 50rem) and (max-height: 34rem) { html[data-js] .site-footer { display: none; } }
+/* ---------- Home: the header islands stay docked (the page never scrolls) ---------- */
+html[data-scenes][data-motion="full"] .island { padding: var(--space-1); --edge: var(--hairline-strong); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-scenes][data-motion="full"] .family__summary { --edge: var(--hairline-strong); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+html[data-scenes] .island__context { display: none; } /* no context label on the one-screen home */
+/* The wordmark collapses to the bare icon once another scene is showing */
+html[data-scenes][data-motion="full"][data-scene]:not([data-scene="home"]) .wordmark { min-width: var(--island-h); justify-content: center; letter-spacing: 0; }
+html[data-scenes][data-motion="full"][data-scene]:not([data-scene="home"]) .wordmark__rest { grid-template-columns: 0fr; }
 
 /* ---------- Scenes ----------
    Baseline (no JavaScript): the scenes are ordinary stacked sections.
@@ -48,12 +32,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .scene { display: grid; place-items: center; text-align: center; padding: var(--space-6) var(--space-4); }
 .scene__body { width: min(100%, 52rem); display: grid; justify-items: center; gap: var(--space-3); }
 .scene__kicker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--step--2); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent); }
-.scene h1, .scene h2 { font-size: min(var(--step-4), 9.5vh); line-height: 1.02; max-width: 18ch; }
+.scene h1, .scene h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; font-size: min(var(--step-4), 9.5vh); line-height: 1.02; max-width: 18ch; }
 .scene--home h1 { max-width: 20ch; }
 .scene__lede { max-width: 40rem; color: var(--text-soft); font-family: var(--font-text); font-size: var(--step-1); }
 .scene__note { max-width: 38rem; color: var(--text-muted); font-size: var(--step--1); }
-.scene__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
-.scene__tags li { font-size: var(--step--1); color: var(--text-soft); border: 1px solid var(--hairline-strong); border-radius: var(--radius); padding: 0.1rem var(--space-2); }
+.scene__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.scene__tags li { font-size: var(--step--1); color: var(--text-soft); border: 1px solid var(--hairline-strong); padding: 0.1rem var(--space-2); }
 .scene__cta { margin-top: var(--space-3); }
 .scene__soon { font-size: var(--step--1); color: var(--text-muted); letter-spacing: 0.06em; }
 .scene__hint { font-size: var(--step--2); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-muted); }
@@ -69,6 +53,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 html:not([data-scenes]) .scene { border-top: 1px solid var(--hairline); padding-block: var(--space-7); }
 
 html[data-scenes] body { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
+/* Floating islands (full motion) lift the header out of the grid; main clears it with its own padding-top */
+html[data-scenes][data-motion="full"] body { grid-template-rows: minmax(0, 1fr) auto; }
 html[data-scenes] .scenes { display: grid; position: relative; min-height: 0; }
 html[data-scenes] .scene { grid-area: 1 / 1; min-height: 0; padding-block: var(--space-3); overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease), visibility 0s linear var(--speed); }
 html[data-scenes] .scene.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
@@ -90,7 +76,7 @@ html[data-scenes] body {
 }
 html[data-scenes] { transition: --gx 600ms var(--ease); }
 @media (prefers-reduced-motion: reduce) {
-  html[data-scenes], html[data-scenes] .scene, .wordmark > img { transition: none; }
+  html[data-scenes], html[data-scenes] .scene { transition: none; }
 }
 
 /* Short screens: secondary text stays for assistive technology but is visually hidden */
@@ -108,48 +94,30 @@ html[data-scenes] { transition: --gx 600ms var(--ease); }
   html[data-scenes] .button { padding-block: var(--space-2); }
 }
 @media (max-width: 40rem) {
-  .scene h1, .scene h2 { font-size: min(clamp(2.4rem, 11vw, 3.2rem), 9.5vh); }
+  .scene h1, .scene h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; font-size: min(clamp(2.4rem, 11vw, 3.2rem), 9.5vh); }
   .scene__lede { font-size: var(--step-0); }
 }
 @media (max-width: 40rem) and (max-height: 42rem) { .site-footer { font-size: 0.66rem; padding-block: var(--space-2); } }
 
-/* ---------- Pages that scroll (principles, updates) ---------- */
-.page { width: min(100% - 2 * var(--space-4), var(--measure-wide)); margin-inline: auto; padding-bottom: var(--space-6); }
-.article__header { text-align: center; max-width: 48rem; margin: 0 auto var(--space-5); padding-top: var(--space-6); }
-.article__header .eyebrow { display: block; margin-bottom: var(--space-4); }
-.article__title { font-size: var(--step-4); line-height: 1.04; margin-bottom: var(--space-4); }
-.article__dek { font-family: var(--font-text); font-size: var(--step-1); line-height: 1.4; font-weight: 400; color: var(--text-soft); }
-.doc__section { padding-block: var(--space-6) 0; }
-.doc h2 { font-size: var(--step-3); line-height: 1.05; margin-bottom: var(--space-4); border-top: 1px solid var(--hairline-strong); padding-top: var(--space-5); }
-.doc__section p { font-family: var(--font-text); font-size: var(--step-1); line-height: 1.7; color: var(--text-soft); margin-bottom: var(--space-4); max-width: var(--measure); }
-.doc__section a { color: var(--text); }
-.doc__section a:hover { color: var(--accent); }
 
-/* ---------- Footer ---------- */
-.site-footer { border-top: 1px solid var(--hairline); padding-block: var(--space-3); color: var(--text-muted); font-size: var(--step--2); }
-.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-1) var(--space-4); }
-.site-footer a { color: var(--text-soft); }
-@media (max-width: 40rem) { .site-footer .wrap { justify-content: center; text-align: center; } }
-
-/* Phones: the footer and the nav bar make a heavy block at the bottom, so lift the scene's centre a little */
-@media (max-width: 50rem) and (min-height: 44rem) {
+/* Short phones: the footer goes (the nav pill and the scene need the room); its links are on every other page */
+@media (max-width: 40rem) and (max-height: 42rem) { html[data-scenes] .site-footer { display: none; } html[data-scenes] body { grid-template-rows: minmax(0, 1fr); } }
+/* Phones: a compact footer and no hint, so the scene keeps its room */
+@media (max-width: 40rem) {
+  html[data-scenes] .scene__hint { display: none; }
+  html[data-scenes] .site-footer { padding-block: var(--space-2); font-size: 0.7rem; }
+  html[data-scenes] .site-footer .wrap { gap: var(--space-1) var(--space-3); }
+}
+/* Phones: lift the scene's centre a little, clear of the bottom nav pill */
+@media (max-width: 40rem) and (min-height: 44rem) {
   html[data-scenes] .scene { padding-bottom: clamp(0.5rem, 6vh, 3.5rem); }
 }
-
-/* Phones: the header is a fixed bar and out of the grid, so the grid is just the scene and the footer */
-@media (max-width: 50rem) {
-  html[data-scenes] body { grid-template-rows: minmax(0, 1fr) auto; }
-}
-
-/* Very small phones (320x568): trim the welcome text a little */
 @media (max-width: 40rem) and (max-height: 36rem) {
   html[data-scenes] .scene__lede { font-size: 0.9rem; }
   html[data-scenes] .scene h1, html[data-scenes] .scene h2 { font-size: min(2.4rem, 8.5vh); }
 }
-
-/* With a mouse and the nav along the top, a scene is only showing while its link is hovered, and clicking the
-   link goes where the scene's button would, so the button is dropped. Touch and the phone drawer keep it. */
+/* With a mouse, a scene is only showing while its link is hovered, and clicking the link goes where the
+   scene's button would, so the button is dropped. Touch keeps it. */
 @media (hover: hover) and (min-width: 50.0625rem) {
   .scene:not(.scene--home) .scene__cta:has(.button) { display: none; }
 }
-

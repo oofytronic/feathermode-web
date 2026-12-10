@@ -116,6 +116,9 @@ html[data-motion="full"] { --zone-lift: 0px; }
    (.island .island__context is more specific than the base rule further down, which would otherwise win.) */
 @media (max-width: 52rem) { .island .island__context { display: none; } }
 
+/* Below 52rem the wordmark is the bare icon, so the three header islands always fit */
+@media (max-width: 52rem) { html .wordmark__rest { grid-template-columns: 0fr; } html .wordmark { min-width: var(--island-h); justify-content: center; letter-spacing: 0; } }
+
 /* Header zones */
 @media (max-width: 40rem) {
   html[data-motion="full"] [data-zone="top-right"] {

@@ -1,5 +1,12 @@
 # History
 
+## The design system's header on every page (10 Dec 2026)
+
+- The site header is now the design system's: a **wordmark island** (top left), the **Family** dropdown (top centre) and a **nav island** (top right; bottom pill on phones) that float, stay put on scroll, box up after 48px and name the section being read. Theme button is inside the nav island. The earlier header, drawer and `css/header.css` are gone.
+- The nav island holds this site's own pages (App, Mission, Updates). Every product (App, Network, Gondola, Nimbus Nectar) plus the design system is in **Family**; on the home page, hovering or focusing a Family item previews its scene.
+- `/app/` and Principles get the design system's **contents island** (left gutter from 70rem, in flow below) in place of the sub nav; sections carry `data-context` so the nav island shows where you are. Footers are the design system's, with the reduce-motion toggle.
+- `css/system.css` and `js/system.js` are copies of the design system's `style.css` and `main.js` (the source of truth is `design-system/`); `css/style.css` and `js/main.js` hold only the home page's scenes. App page classes `hero` and `eyebrow` became `app-hero` and `app-eyebrow` to avoid clashing with the system.
+
 ## App page on the shared header; Nimbus Nectar on the Feathermode theme (10 Dec 2026)
 
 - `/app/` now uses the same header as the other pages (logo, Platforms and Writing groups, theme button, phone drawer), shared as `css/header.css`. Its page anchors moved to a sticky **On this page** sub nav under the header with the section in view highlighted. The page's own header, nav and theme button code were removed; its spacing variables were renamed `--sp-*` so they no longer clash with the tokens.

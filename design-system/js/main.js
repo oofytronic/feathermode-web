@@ -216,4 +216,6 @@ const initAccent = () => {
 };
 
 window.addEventListener("feathermode:theme", () => initTokens());
+const initYear = () => $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
+initYear();
 [initFilters, initProgress, initMotion, initTokens, initFamily, initAccent].forEach((init) => init());

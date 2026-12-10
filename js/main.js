@@ -1,3 +1,4 @@
+/* iife */(() => {
 // Functional helpers — small, pure, composed.
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -96,10 +97,7 @@ const initDrawer = () => {
   window.matchMedia(NARROW).addEventListener("change", close);
 };
 
-// ---------- Footer year ----------
-const initYear = () => $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
-
 initScenes();
 pinToTop();
 initDrawer();
-initYear();
+})();
