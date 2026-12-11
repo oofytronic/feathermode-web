@@ -59,7 +59,7 @@ html[data-scenes] .scenes { display: grid; position: relative; min-height: 0; }
 html[data-scenes] .scene { grid-area: 1 / 1; min-height: 0; padding-block: var(--space-3); overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease), visibility 0s linear var(--speed); }
 html[data-scenes] .scene.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 
-/* One accent glow behind every scene (its position moves per scene) */
+/* The scene sets how far the cloud cover has slid (see .clouds below) */
 @property --gx { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 html { --gx: 50%; }
 html[data-scene="app"] { --gx: 20%; }
@@ -67,13 +67,9 @@ html[data-scene="network"] { --gx: 40%; }
 html[data-scene="gondola"] { --gx: 80%; }
 html[data-scene="nimbus-nectar"] { --gx: 35%; }
 html[data-scene="updates"] { --gx: 65%; }
-html[data-scenes] { background: var(--bg); overflow: hidden; overscroll-behavior: none; }
-html[data-scenes] body {
-  background:
-    radial-gradient(55% 60% at var(--gx) -5%, color-mix(in srgb, var(--accent) var(--glow), transparent), transparent 72%),
-    radial-gradient(45% 45% at calc(100% - var(--gx)) 105%, color-mix(in srgb, var(--accent) calc(var(--glow) * 0.7), transparent), transparent 70%),
-    var(--bg);
-}
+html[data-scenes] { overflow: hidden; overscroll-behavior: none; }
+/* The cloud cover slides sideways with the scene, as the glow used to */
+html[data-scenes] .clouds { translate: calc((var(--gx) - 50%) * 0.5) 0; }
 html[data-scenes] { transition: --gx 600ms var(--ease); }
 @media (prefers-reduced-motion: reduce) {
   html[data-scenes], html[data-scenes] .scene { transition: none; }

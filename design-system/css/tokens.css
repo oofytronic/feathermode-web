@@ -19,7 +19,8 @@
   --text-soft: color-mix(in srgb, var(--text) 78%, var(--bg));
   --surface-hover: color-mix(in srgb, var(--surface) 90%, var(--text));
   --hairline-strong: color-mix(in srgb, var(--hairline) 70%, var(--text));
-  --glow: 16%; /* strength of the accent glow behind home scenes */
+  --cloud: rgba(255, 255, 255, 0.55); /* cloud cover behind pages */
+  --cloud-tint: color-mix(in srgb, var(--accent) 14%, transparent);
   color-scheme: light;
 
   /* Type */
@@ -75,7 +76,8 @@ html[data-theme="dark"] {
   --field: #141210;
   --on-accent: #1C1917;
   --accent: #66A5E1;
-  --glow: 30%;
+  --cloud: color-mix(in srgb, var(--text) 7%, transparent);
+  --cloud-tint: color-mix(in srgb, var(--accent) 16%, transparent);
   color-scheme: dark;
 }
 

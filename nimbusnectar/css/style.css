@@ -11,7 +11,6 @@ body {
   font-size: var(--step-0);
   line-height: 1.6;
   color: var(--text);
-  background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 img, svg { max-width: 100%; display: block; }
@@ -637,3 +636,27 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .island .theme-toggle { width: 2.5rem; height: 2.5rem; border: 0; background: none; }
 /* The Feathermode marks are white artwork: darken them in the light theme */
 html:not([data-theme="dark"]) .wordmark__mark { filter: invert(1) brightness(0.9); }
+
+/* ---------- Clouds: a soft, slowly drifting cloud cover behind every page ----------
+   A fixed layer (first child of body) of large blurred cloud banks. The page background lives on <html> so the layer
+   shows through <body>. Colours come from --cloud and --cloud-tint (tokens). Reduced motion keeps them still. */
+html { background: var(--bg); }
+body { background: transparent; }
+.clouds { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.clouds i {
+  position: absolute; display: block; border-radius: 50%; will-change: transform;
+  background:
+    radial-gradient(ellipse 34% 46% at 22% 58%, var(--c, var(--cloud)), transparent 72%),
+    radial-gradient(ellipse 30% 56% at 48% 38%, var(--c, var(--cloud)), transparent 72%),
+    radial-gradient(ellipse 36% 44% at 74% 60%, var(--c, var(--cloud)), transparent 72%),
+    radial-gradient(ellipse 26% 38% at 60% 70%, var(--c, var(--cloud)), transparent 72%);
+  filter: blur(28px);
+  animation: cloud-drift var(--d, 90s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+.clouds i:nth-child(1) { width: 95vmax; height: 46vmax; top: -14vmax; left: -22vmax; --d: 110s; }
+.clouds i:nth-child(2) { width: 80vmax; height: 40vmax; top: 6vmax; right: -26vmax; --c: var(--cloud-tint); --d: 140s; --delay: -40s; animation-direction: alternate-reverse; }
+.clouds i:nth-child(3) { width: 100vmax; height: 48vmax; bottom: -18vmax; left: -10vmax; --d: 125s; --delay: -70s; }
+.clouds i:nth-child(4) { width: 70vmax; height: 34vmax; bottom: 4vmax; right: -18vmax; --c: var(--cloud-tint); --d: 100s; --delay: -20s; animation-direction: alternate-reverse; }
+@keyframes cloud-drift { from { transform: translate3d(-9vw, 0, 0) scale(1); } to { transform: translate3d(9vw, 3vh, 0) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .clouds i { animation: none; } }
+html[data-motion="reduced"] .clouds i { animation: none; }

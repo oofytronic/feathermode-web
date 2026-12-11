@@ -71,7 +71,6 @@
 html { font-size: 16px; scroll-behavior: smooth; overflow-x: clip; }
 
 body {
-  background: var(--color-bg);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: var(--text-base);
@@ -83,25 +82,6 @@ body {
 a { color: inherit; }
 
 ul { list-style: none; }
-
-/* ─── Decorative sky layer ───────────────────────────────────── */
-.sky {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  color: var(--color-accent);
-}
-
-.sky-glow {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.9;
-  transition: color var(--t-theme) ease;
-}
 
 /* ─── Header: the shared site header (../css/header.css). Page anchors live in the sub nav below. ─── */
 
