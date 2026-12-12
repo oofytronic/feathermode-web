@@ -3,6 +3,7 @@
 ## Cloud cover replaces the blurred circles (11 Dec 2026)
 
 - The accent glows on the home page and the two blurred circles on `/app/` are gone. Every page (home, app, Principles, Updates, the design-system page and Nimbus Nectar) now has a **cloud cover**: four large, soft cloud banks (`.clouds`, first child of `<body>`) that drift slowly and endlessly behind the content. Two are white/grey haze, two are tinted with the accent. On the home page the whole layer also slides sideways with the scene, as the glow did. Still under reduced motion.
+- Follow-up (12 Dec): the first version was too slow and faint to notice. Removed the `blur()` filter (the clouds are soft radial gradients, so it only cost performance), shortened the drifts to 40–58 s with ±16vw travel and a slight scale, and strengthened the haze and tint. Motion stays off under the OS reduce-motion setting or the footer "Reduce motion" toggle.
 - Tokens: `--cloud` (white haze in light, a faint tint of the text colour in dark) and `--cloud-tint` (accent); `--glow` was removed. The page background moved from `<body>` to `<html>` so the cloud layer shows through. The rules live in `design-system/css/style.css` and are copied to `css/system.css` and `nimbusnectar/css/style.css`.
 
 ## Contents island no longer covers the app page (10 Dec 2026)
