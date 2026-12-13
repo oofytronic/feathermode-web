@@ -69,7 +69,7 @@ AGENTS.md             notes for AI agents / new contributors
   slides the nav up as a drawer (down arrow, Escape, a tap outside or choosing a link puts it away). In the drawer
   a link only *selects* the scene; the scene's own button goes on to the site. With a mouse and the nav along the
   top, those buttons are hidden because the link already goes there.
-- Each scene has its own glow colours (`--g1`, `--g2`, `--gx` on `html[data-scene=...]`).
+- The cloud cover does not react to scenes; it drifts uninterrupted.
 
 ## The look
 
