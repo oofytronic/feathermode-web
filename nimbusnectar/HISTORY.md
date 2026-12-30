@@ -1,5 +1,9 @@
 # History
 
+## Family menu removed (30 Dec 2026)
+
+- The Family dropdown is gone from every page, to match the Feathermode site. The header is the wordmark and the nav island only.
+
 ## Design system moved out (9 Dec 2026)
 
 - The design-system page left this site: it is now the **Feathermode design system** at `feathermode-web/design-system/` (feathermode.com/design-system/). Footer links here point to it. This site keeps its own copy of `css/tokens.css` and `css/style.css`.
