@@ -32,27 +32,10 @@ colours. The Feathermode logo files are white artwork, so the light theme invert
 
 ## Structure
 
-- `/` — **one screen that never scrolls.** The header has the Feathermode logo on the left and the nav on
-  the right. There is no family dropdown on this site: the nav is the family. The dropdown lives on the child
-  sites (Nimbus Nectar, and the products as they appear). The nav has two groups: **Platforms** (Feathermode App, Feathermode Network, Gondola)
-  and **Writing** (Nimbus Nectar, Feathermode Updates), in that order.
-  - Every nav item has a **scene**. Hovering (or keyboard-focusing) an item shows its scene; moving away
-    returns to the welcome scene. Clicking goes to that item's site or page. Items with no site yet
-    (Feathermode Network, Gondola) have scenes that say so, and a click keeps that scene showing.
-  - The logo is the full lockup on the welcome scene and just the mark (no box) on every other scene.
-    Clicking it returns to the welcome scene.
-  - **Touch.** There is no hover, so the first tap on an item shows its scene and a second tap (or the button
-    in the scene) follows the link.
-  - **Buttons.** Scenes for Updates and Nimbus Nectar have a button to the site, but only on touch and in the phone
-    drawer. With a mouse and the nav along the top the scene is only showing while its link is hovered and
-    clicking the link goes to the same place, so the button is hidden there.
-  - Without JavaScript the scenes are an ordinary stacked, scrolling page and the nav links jump to them.
-    `#app` etc. deep-link to a scene.
-  - Below 50rem the nav no longer fits beside the logo, so the header becomes a slim bar along the bottom:
-    the logo on the left and an up-arrow button on the right. The button slides the links up as a drawer
-    (Platforms and Writing, one per row); it turns into a down arrow, which puts the drawer away again, as do
-    Escape, a tap outside and choosing a link. In the drawer a link only chooses the scene (the scene's own
-    button goes on to the site). Without JavaScript the links just wrap under the logo.
+- `/` — the **marketing pitch** for the upcoming everything app, deliberately general (it does not say how the app works): hero
+  ("Everything you do online. Finally yours."), a ticker of promise words, a manifesto line, six promises and a waitlist form.
+  The header has the wordmark and one nav island: Nimbus Nectar (external), Updates and the light/dark toggle. There is no
+  Family menu. Mission and Design system are footer links. `/app/` redirects here.
 - `/principles/` — the mission and the four principles, as a scrolling page (long-form text).
 - `/updates/` — Feathermode Updates, the newsletter page. No posts yet; subscribing is a `mailto:` link.
 - `/communication/` — the **previous Feathermode site, moved here unchanged**. It is a placeholder: the

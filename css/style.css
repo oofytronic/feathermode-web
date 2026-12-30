@@ -1,7 +1,7 @@
 @import url("tokens.css");
 @import url("system.css"); /* the design system: islands, header, footer, doc pages (copy of design-system/css/style.css) */
 
-/* Feathermode site: the one-screen home page ("scenes") and a few extras on top of the design system. */
+/* Feathermode site: a few extras on top of the design system (buttons). The home page lives in home.css. */
 h1:focus, h2:focus { outline: none; }
 .gradient-text { color: var(--accent); }
 
@@ -16,93 +16,3 @@ h1:focus, h2:focus { outline: none; }
 .button--primary { background: var(--accent); color: var(--on-accent); border-color: transparent; }
 .button--primary:hover { color: var(--on-accent); border-color: transparent; filter: brightness(1.12); }
 .button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
-
-/* ---------- Home: the header islands stay docked (the page never scrolls) ---------- */
-html[data-scenes][data-motion="full"] .island { padding: var(--space-1); --edge: var(--hairline-strong); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-html[data-scenes][data-motion="full"] .family__summary { --edge: var(--hairline-strong); background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-html[data-scenes] .island__context { display: none; } /* no context label on the one-screen home */
-/* The wordmark collapses to the bare icon once another scene is showing */
-html[data-scenes][data-motion="full"][data-scene]:not([data-scene="home"]) .wordmark { min-width: var(--island-h); justify-content: center; letter-spacing: 0; }
-html[data-scenes][data-motion="full"][data-scene]:not([data-scene="home"]) .wordmark__rest { grid-template-columns: 0fr; }
-
-/* ---------- Scenes ----------
-   Baseline (no JavaScript): the scenes are ordinary stacked sections.
-   Enhanced (html[data-scenes]): one screen that never scrolls; all scenes sit in the same cell and the
-   one named by html[data-scene] is shown. js/main.js picks it from hover, focus and clicks on the nav. */
-.scene { display: grid; place-items: center; text-align: center; padding: var(--space-6) var(--space-4); }
-.scene__body { width: min(100%, 52rem); display: grid; justify-items: center; gap: var(--space-3); }
-.scene__kicker { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-2) var(--space-4); font-size: var(--step--2); font-weight: 600; letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--accent); }
-.scene h1, .scene h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; font-size: min(var(--step-4), 9.5vh); line-height: 1.02; max-width: 18ch; }
-.scene--home h1 { max-width: 20ch; }
-.scene__lede { max-width: 40rem; color: var(--text-soft); font-family: var(--font-text); font-size: var(--step-1); }
-.scene__note { max-width: 38rem; color: var(--text-muted); font-size: var(--step--1); }
-.scene__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
-.scene__tags li { font-size: var(--step--1); color: var(--text-soft); border: 1px solid var(--hairline-strong); padding: 0.1rem var(--space-2); }
-.scene__cta { margin-top: var(--space-3); }
-.scene__soon { font-size: var(--step--1); color: var(--text-muted); letter-spacing: 0.06em; }
-.scene__hint { font-size: var(--step--2); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--text-muted); }
-.hint--touch { display: none; }
-@media (hover: none) { .hint--hover { display: none; } .hint--touch { display: inline; } }
-
-.status { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-soft); }
-.status::before { content: ""; width: 0.5rem; height: 0.5rem; background: var(--text-muted); }
-.status[data-status="exploration"] { color: var(--accent); }
-.status[data-status="exploration"]::before { background: var(--accent); }
-.status[data-status="in-development"]::before { background: var(--warning); }
-
-html:not([data-scenes]) .scene { border-top: 1px solid var(--hairline); padding-block: var(--space-7); }
-
-html[data-scenes] body { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden; }
-/* Floating islands (full motion) lift the header out of the grid; main clears it with its own padding-top */
-html[data-scenes][data-motion="full"] body { grid-template-rows: minmax(0, 1fr) auto; }
-html[data-scenes] .scenes { display: grid; position: relative; min-height: 0; }
-html[data-scenes] .scene { grid-area: 1 / 1; min-height: 0; padding-block: var(--space-3); overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(0.6rem); transition: opacity var(--speed) var(--ease), transform var(--speed) var(--ease), visibility 0s linear var(--speed); }
-html[data-scenes] .scene.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-
-html[data-scenes] { overflow: hidden; overscroll-behavior: none; }
-@media (prefers-reduced-motion: reduce) {
-  html[data-scenes], html[data-scenes] .scene { transition: none; }
-}
-
-/* Short screens: secondary text stays for assistive technology but is visually hidden */
-@media (max-height: 42rem) {
-  html[data-scenes] .scene__note, html[data-scenes] .scene__tags, html[data-scenes] .scene__hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
-}
-@media (max-height: 42rem) {
-  html[data-scenes] .scene__body { gap: var(--space-2); }
-  html[data-scenes] .scene__lede { font-size: 0.98rem; line-height: 1.5; }
-  html[data-scenes] .scene__cta { margin-top: var(--space-2); }
-}
-@media (max-height: 34rem) {
-  html[data-scenes] .scene h1, html[data-scenes] .scene h2 { font-size: clamp(1.8rem, 9vh, 2.6rem); }
-  html[data-scenes] .scene__lede { font-size: 0.9rem; }
-  html[data-scenes] .button { padding-block: var(--space-2); }
-}
-@media (max-width: 40rem) {
-  .scene h1, .scene h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; text-wrap: balance; font-size: min(clamp(2.4rem, 11vw, 3.2rem), 9.5vh); }
-  .scene__lede { font-size: var(--step-0); }
-}
-@media (max-width: 40rem) and (max-height: 42rem) { .site-footer { font-size: 0.66rem; padding-block: var(--space-2); } }
-
-
-/* Short phones: the footer goes (the nav pill and the scene need the room); its links are on every other page */
-@media (max-width: 40rem) and (max-height: 42rem) { html[data-scenes] .site-footer { display: none; } html[data-scenes] body { grid-template-rows: minmax(0, 1fr); } }
-/* Phones: a compact footer and no hint, so the scene keeps its room */
-@media (max-width: 40rem) {
-  html[data-scenes] .scene__hint { display: none; }
-  html[data-scenes] .site-footer { padding-block: var(--space-2); font-size: 0.7rem; }
-  html[data-scenes] .site-footer .wrap { gap: var(--space-1) var(--space-3); }
-}
-/* Phones: lift the scene's centre a little, clear of the bottom nav pill */
-@media (max-width: 40rem) and (min-height: 44rem) {
-  html[data-scenes] .scene { padding-bottom: clamp(0.5rem, 6vh, 3.5rem); }
-}
-@media (max-width: 40rem) and (max-height: 36rem) {
-  html[data-scenes] .scene__lede { font-size: 0.9rem; }
-  html[data-scenes] .scene h1, html[data-scenes] .scene h2 { font-size: min(2.4rem, 8.5vh); }
-}
-/* With a mouse, a scene is only showing while its link is hovered, and clicking the link goes where the
-   scene's button would, so the button is dropped. Touch keeps it. */
-@media (hover: hover) and (min-width: 50.0625rem) {
-  .scene:not(.scene--home) .scene__cta:has(.button) { display: none; }
-}

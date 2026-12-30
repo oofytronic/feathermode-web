@@ -9,19 +9,15 @@ Read `README.md`, then `design.md`. The architecture comes from the Feathermode 
 2. No build tooling, frameworks or libraries. Edit the HTML, CSS and JS directly.
 3. Semantic HTML, CSS custom properties for every design value (`css/tokens.css`), functional JavaScript (small
    pure functions, no classes).
-4. **Progressive enhancement:** without JavaScript the scenes must stack as an ordinary scrolling page; with
-   `prefers-reduced-motion` nothing animates. The home page must never scroll when JavaScript is on, at any size
-   (check 320×568 up to 1920×1080 and landscape phones).
-5. Accessibility: inactive scenes stay `inert`; a polite live region (`[data-scene-status]`) names the scene;
-   keep visible focus styles; the phone drawer button needs `aria-expanded` and `aria-controls`.
+4. **Progressive enhancement:** without JavaScript the home page is an ordinary scrolling page and everything is visible; with
+   `prefers-reduced-motion` (or the footer toggle) nothing animates.
+5. Accessibility: keep visible focus styles; decorative layers (clouds, ticker) are `aria-hidden`.
 6. Slightly rounded corners (`--radius`); brand colours are the original motuALIS ones.
 7. No analytics. Corporate wording: "motuALIS, LLC, doing business as Feathermode".
 
 ## Traps
 
-- Header and footer markup are **copied into** `index.html`, `principles/` and `updates/`. Change all three.
-- Nav links use `data-scene`. On narrow screens the click handler deliberately only *selects* a scene; do not
-  make drawer links navigate on the home page.
+- Header and footer markup are **copied into** `index.html`, `principles/`, `updates/` and `design-system/`. Change all four. The nav is Nimbus Nectar, Updates and the theme toggle only.
 - CSS order matters: the narrow-screen grid override for the body had to be moved to the end of the file because
   a later base rule overrode it. When a rule seems ignored, look for a later rule of equal specificity.
 - Never run a leftover generator script from a scratch folder; they overwrite hand-edited pages.
@@ -35,7 +31,7 @@ Read `README.md`, then `design.md`. The architecture comes from the Feathermode 
 
 The author works under several names. Keep them straight:
 
-- **Feathermode**: the company, the app (**Feathermode App**, `/app/`) and the relay network (**Feathermode Network**). **Gondola** is its distribution app. Repo `feathermode-web`. Aerodash was the app's old name and is retired.
+- **Feathermode**: the company, the app (**Feathermode App**, pitched on the home page; `/app/` redirects to `/`) and the relay network (**Feathermode Network**). **Gondola** is its distribution app. Repo `feathermode-web`. Aerodash was the app's old name and is retired.
 - **Nimbus Nectar**: the Feathermode tech blog, written by R. H. Sattaur (`feathermode-web/nimbusnectar/`, `nimbusnectar.feathermode.com`). It replaced Oofytronic.
 - **R. H. Sattaur**: the author (`rhsattaur`, the Somium Solest site, the stories). Also writes Nimbus Nectar and Remain Human.
 - **Remain Human by R. H. Sattaur** (`remainhuman.me`, its own repo): essays and audio on philosophy, history, culture, religion and economics, including American history and culture.

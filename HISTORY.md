@@ -1,5 +1,11 @@
 # History
 
+## The home page becomes the app pitch (30 Dec 2026)
+
+- Content cut right back. The old one-screen "scenes" home and the Family dropdown are gone. The `/app/` page's content became the home page, rewritten as a snazzy, general pitch for the upcoming everything app: hero, ticker, manifesto, six promises, waitlist. It does not explain how the app works.
+- Nav on every page is now **Nimbus Nectar**, **Updates** and the light/dark toggle. Mission and the Design system moved to the footer. `/app/` is a redirect to `/`.
+- Removed `js/main.js`, `app/app.css`, `app/app.js` and the scenes CSS. Added `css/home.css` and `js/home.js`.
+
 ## Cloud cover replaces the blurred circles (11 Dec 2026)
 
 - The accent glows on the home page and the two blurred circles on `/app/` are gone. Every page (home, app, Principles, Updates, the design-system page and Nimbus Nectar) now has a **cloud cover**: four large, soft cloud banks (`.clouds`, first child of `<body>`) that drift slowly and endlessly behind the content. Two are white/grey haze, two are tinted with the accent. On the home page the whole layer also slides sideways with the scene, as the glow did. Still under reduced motion.

@@ -10,18 +10,13 @@ owns Basecamp and HEY: each product has its own domain and look; this site is th
 
 ## What the site does
 
-The home page is **one screen that never scrolls.** The logo is top left and the nav is top right
-(a slide-up drawer on phones):
+The home page is a **single-page marketing pitch** for the upcoming Feathermode App (the everything app), kept general on
+purpose: a hero, a ticker of promises, a manifesto line, six generalized promises and a waitlist form. It does not say how
+the app works. The header has the wordmark (left) and one nav island (right) with only **Nimbus Nectar** (the blog, on its
+own subdomain), **Updates** and the **light/dark toggle**. There is no Family menu and no Mission link in the nav; Mission
+and the Design system are linked from the footer. `/app/` is only a redirect to `/`.
 
-- **Platforms:** Feathermode App (the everything app; opens `/app/`), Feathermode Network (the relay network, coming soon), Gondola (distribution, a mini-app inside the app)
-- **Writing:** Nimbus Nectar (links to `https://nimbusnectar.feathermode.com`), Feathermode Updates
-
-Each nav item has a **scene**. Hover (or keyboard-focus) a link and its scene appears; move away and the welcome
-scene returns. Click and you go to that item's site or page. Items with no site yet show a "to be announced" scene.
-On touch screens the first tap shows the scene (no hover exists). The logo shrinks to just the mark (no box) while
-another scene is showing.
-
-Other pages: `/app/` (the Feathermode App landing page, in the Aerodash theme), `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. Every page has the design system's floating header (wordmark, Family dropdown, nav island) and a light/dark theme button (`js/theme.js`); `css/system.css` and `js/system.js` are copies of the design system's files. `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, with the palette, accent picker and status colours.
+Other pages: `/principles/` (mission and the four principles), `/updates/` (the newsletter page, no posts yet). `/nimbusnectar/` is the Nimbus Nectar blog, hosted on its own subdomain. Every page has the design system's floating header (wordmark and the nav island) and a light/dark theme button (`js/theme.js`); `css/system.css` and `js/system.js` are copies of the design system's files. `/design-system/` is the **Feathermode design system** for the whole ecosystem: tokens, islands, components, with the palette, accent picker and status colours.
 
 ## Quick start
 
@@ -38,15 +33,15 @@ Pages are folders with an `index.html`, so use a static server (not `file://`). 
 
 ```
 design-system/        the Feathermode design system (index.html, css/, js/, assets/): its own copy of the tokens and stylesheet
-index.html            the one-screen home page: header (logo, nav/drawer), scenes (home, app, network, gondola, nimbus nectar, updates), footer
-app/                  the Feathermode App landing page (`app/index.html`, `app/app.css`, `app/app.js`): the old Aerodash page and theme
+index.html            the home page: the marketing pitch (hero, ticker, manifesto, promises, waitlist)
+app/                  a redirect to `/` (the old app page became the home page)
 nimbusnectar/         the Nimbus Nectar blog, its own site (own README and AGENTS); the project root for nimbusnectar.feathermode.com
 principles/           mission + principles (scrolling page)
 updates/              Feathermode Updates (scrolling page)
 communication/        the PREVIOUS Feathermode site, moved here unchanged (see its README)
 css/tokens.css        design values (colours, type scale, space, bar height)
-css/style.css         all styles, in sections: base, header, nav/drawer, scenes, pages, footer
-js/main.js            scene switching, the phone drawer, keep-at-top, footer year
+css/style.css         shared extras (buttons) on top of the design system; css/home.css is the home page
+js/home.js            home page: scroll reveal and the waitlist form
 assets/               logo lockup, icon, transparent theme-aware favicon.svg, social preview image
 favicon.ico           transparent favicon fallback (16/32/48)
 fonts/                Urbanist files left from the earlier look (unused)
@@ -57,19 +52,10 @@ AGENTS.md             notes for AI agents / new contributors
 
 ## How the home page works
 
-- Scenes are `<section class="scene">` elements inside `<main class="scenes">`. The scene ids are `home`,
-  `app`, `network`, `gondola`, `nimbus-nectar`, `updates`. Every nav link carries
-  `data-scene="<id>"`; the logo is `data-scene="home"`.
-- `html[data-scenes]` (set by an inline script in `<head>`) switches the stacked, scrolling baseline into the
-  one-screen layout; `html[data-scene]` names the scene being shown; inactive scenes are `inert` and
-  `visibility: hidden`. Without JavaScript all scenes are simply stacked and the nav links jump to them.
-- State in `js/main.js` is two ids, `pinned` (chosen by click/hash) and `preview` (hover/focus); what shows is
-  `preview ?? pinned`.
-- **Below 50rem** the header becomes a fixed bottom bar: logo on the left and an up-arrow button on the right that
-  slides the nav up as a drawer (down arrow, Escape, a tap outside or choosing a link puts it away). In the drawer
-  a link only *selects* the scene; the scene's own button goes on to the site. With a mouse and the nav along the
-  top, those buttons are hidden because the link already goes there.
-- The cloud cover does not react to scenes; it drifts uninterrupted.
+- Plain sections in `index.html` styled by `css/home.css` (on `tokens.css` + `system.css`). `js/home.js` adds a scroll
+  reveal (only when `html[data-motion="full"]`; the hidden state exists only once the script has run) and the waitlist form.
+- Motion (headline rise, ticker, reveal, pulse) is off under reduced motion; the layout is identical.
+- The cloud cover drifts behind everything and never reacts to the page.
 
 ## The look
 
@@ -82,8 +68,7 @@ square corners. See `design.md` for the values. The logo is the feather-wing mar
 
 | I want to… | Do this |
 | --- | --- |
-| Add a nav item and scene | Add a `<li><a data-scene="id" href="…">` in the header nav of **every page**, and a `<section id="id" class="scene" data-name="…">` in `index.html`; add a glow in the CSS if you want one. |
-| Give a product its real site | In its nav link set the real `href` (and `target="_blank" rel="noopener"` if external), and give its scene a button (`.button--primary`) instead of the "to be announced" text. |
+| Add a nav item | Add a `<li><a href="…">` in the header nav of **every page** (home, `principles/`, `updates/`, `design-system/`). |
 | Change the contact email | `hello@feathermode.com` appears in every footer, `principles/` and `updates/`. |
 | Make the newsletter real | `updates/` posts nowhere: it is a `mailto:` link. Add a form and a provider. |
 | Remove `communication/` | See `communication/README.md` (it is meant to become its own repo). |
@@ -96,11 +81,11 @@ when asked for.
 ## Things to know
 
 - Header and footer markup are copied into the three pages; edit all of them.
-- The family dropdown is **not** on this site (the nav is the family); it lives on the child sites.
+- The Family dropdown is not used on this site any more (its component stays in the design system).
 - `communication/` is publicly reachable and still carries the old publishing pitch. It is untouched on purpose.
 - No analytics. The Nimbus Nectar nav item and scene button link to `https://nimbusnectar.com`.
 - Names (Feathermode App, Feathermode Network, Gondola, Nimbus Nectar) are working names; trademarks and domains are unchecked.
-- **The waitlist form on `/app/`** is a Netlify-style form (`data-netlify`). It only collects sign-ups on Netlify; elsewhere (Vercel, a plain static host) the post fails and the page says so. Point its `action` at a provider when one is chosen.
+- **The waitlist form on the home page** is a Netlify-style form (`data-netlify`). It only collects sign-ups on Netlify; elsewhere (Vercel, a plain static host) the post fails and the page says so. Point its `action` at a provider when one is chosen.
 - Tested only in headless Chromium (hover, tap emulation, sizes 320 to 1920 wide); not on real devices.
 
 See `design.md` for the to-do list and `HISTORY.md` for how the site got here.
